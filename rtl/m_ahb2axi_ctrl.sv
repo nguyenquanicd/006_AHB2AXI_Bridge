@@ -37,6 +37,7 @@ module m_ahb2axi_ctrl #(
   // AHB5 subordinate interface
   input  wire         i_ahb_hsel,
   input  wire         i_ahb_hready,
+  input  wire         i_ahb_burst_end,
   input  wire  [31:0] i_ahb_haddr,
   input  wire  [1:0]  i_ahb_htrans,
   input  wire         i_ahb_hwrite,
@@ -132,6 +133,7 @@ module m_ahb2axi_ctrl #(
   logic        reg_burst_fallback;
   logic        reg_burst_term_seen;
   logic        reg_burst_err;
+  logic        reg_burst_local_rej;
 
   logic        reg_in_burst_active;
   logic [4:0]  reg_in_burst_count;
@@ -173,6 +175,7 @@ module m_ahb2axi_ctrl #(
   logic        w_req_hs;
   logic        w_data_hs;
   logic        w_burst_term;
+  logic        w_burst_end;
   logic        w_input_err;
   logic        w_input_eligible;
   logic [4:0]  w_input_burst_len;
@@ -272,6 +275,7 @@ module m_ahb2axi_ctrl #(
   logic        w_cap_cmd_err;
   logic        w_cap_stop;
   logic        w_cap_pop;
+  logic        w_cap_local_rej;
   logic        w_rd_cmd_start;
   logic        w_wr_cmd_start;
   logic        w_idle_cmd_start;
@@ -422,14 +426,13 @@ module m_ahb2axi_ctrl #(
                              (reg_in_burst_active & (w_req_trans == 2'b11) &
                               ~w_input_err &
                               ((reg_in_burst_count + 5'd1) < reg_in_burst_expected));
-  // Detect an incomplete fixed burst so captured beats can drain as AXI singles.
-  assign w_burst_term = (((reg_fsm_ctrl_current_state == ENUM_ST_WR_CAPTURE) &
-                          reg_in_burst_active) |
-                         ((reg_fsm_ctrl_current_state == ENUM_ST_IDLE) &
-                          w_wr_cmd_start & w_idle_cmd_eligible)) &
-                         (~i_ahb_hsel |
-                          ((i_ahb_htrans != 2'b11) & (i_ahb_htrans != 2'b01)) |
-                          (i_ahb_hready & i_ahb_htrans[1] & w_input_err));
+  // The interconnect pulse targets the pending data phase, independent of HREADY.
+  assign w_burst_end = i_ahb_burst_end & reg_in_burst_active & reg_data_early_ack &
+                       (w_data_valid | reg_early_rsp_valid);
+  // Only explicit interconnect preemption terminates the pending data phase. A locally
+  // rejected next beat is admitted as a non-stored descriptor and stops capture at the
+  // queue head, so this term never depends on the HREADY that HREADYOUT drives.
+  assign w_burst_term = w_burst_end;
   // Backpressure write data only when the pending beat cannot enter the FIFO.
   assign w_data_ready = i_rst_n_core & (~reg_data_store | ~w_wr_data_full);
   // An early AHB OKAY is valid only after the corresponding data enters the FIFO.
@@ -509,11 +512,18 @@ module m_ahb2axi_ctrl #(
   assign w_cap_cmd_err = f_local_error(w_cap_cmd_addr[1:0], w_cap_cmd_size,
                                        w_cap_cmd_burst, w_cap_cmd_prot[6:2],
                                        w_cap_cmd_lock);
-  // Stop capture when AHB ends the burst or a queued descriptor is not a valid SEQ beat.
+  // Check for a continuation only after the initial NONSEQ descriptor starts capture.
   assign w_cap_stop = w_burst_term |
-                      (~w_wr_cmd_empty &
+                       ((reg_fsm_ctrl_current_state == ENUM_ST_WR_CAPTURE) &
+                        ~w_wr_cmd_empty &
                        ((w_cap_cmd_htrans != 2'b11) | ~w_cap_cmd_wr |
                         w_cap_cmd_err));
+  // A rejected continuation at the queue head ends capture by local rejection. Every
+  // accepted prefix beat already received early OKAY, so the rejected beat owns the response.
+  assign w_cap_local_rej = (reg_fsm_ctrl_current_state == ENUM_ST_WR_CAPTURE) &
+                           ~w_wr_cmd_empty & (w_cap_cmd_htrans == 2'b11) &
+                           w_cap_cmd_wr & w_cap_cmd_err & ~reg_burst_term_seen &
+                           ~w_burst_term;
   // Pop only valid sequential write beats while the expected burst has room.
   assign w_cap_pop = (reg_fsm_ctrl_current_state == ENUM_ST_WR_CAPTURE) &
                      ~w_wr_cmd_empty & (reg_burst_count < reg_burst_expected) &
@@ -572,8 +582,10 @@ module m_ahb2axi_ctrl #(
           endcase
         end
         ENUM_ST_WR_CAPTURE:
+          // Admit an invalid SEQ too: the address is qualified, it owns the ERROR response,
+          // and its descriptor stops capture without storing data or issuing AXI traffic.
           w_req_ready = ~w_wr_cmd_full & reg_in_burst_active &
-                        (w_req_trans == 2'b11) & w_req_wr & ~w_input_err &
+                        (w_req_trans == 2'b11) & w_req_wr &
                         (reg_in_burst_count < reg_in_burst_expected) &
                         ~w_burst_term;
         default: w_req_ready = 1'b0;
@@ -616,6 +628,8 @@ module m_ahb2axi_ctrl #(
         if (w_wr_rsp_rd_en) begin
           if (reg_burst_fallback & w_more_fallback_beats)
             w_fsm_ctrl_nxt_state = ENUM_ST_WR_SINGLE;
+          else if (reg_burst_fallback & reg_burst_local_rej)
+            w_fsm_ctrl_nxt_state = ENUM_ST_IDLE;
           else
             w_fsm_ctrl_nxt_state = ENUM_ST_AHB_RSP;
         end
@@ -633,7 +647,7 @@ module m_ahb2axi_ctrl #(
         end
       end
       ENUM_ST_WR_BURST: begin
-        if ((reg_aw_done | w_axi_aw_hs) & (reg_w_done | w_axi_w_hs))
+        if ((reg_aw_done | w_axi_aw_hs) & (reg_w_done | (w_axi_w_hs & w_axi_w_last)))
           w_fsm_ctrl_nxt_state = ENUM_ST_WR_BBURST;
       end
       ENUM_ST_WR_BBURST: begin
@@ -763,6 +777,7 @@ module m_ahb2axi_ctrl #(
       reg_burst_fallback         <= 1'b0;
       reg_burst_term_seen        <= 1'b0;
       reg_burst_err            <= 1'b0;
+      reg_burst_local_rej        <= 1'b0;
       reg_in_burst_active        <= 1'b0;
       reg_in_burst_count         <= '0;
       reg_in_burst_expected      <= '0;
@@ -834,9 +849,10 @@ module m_ahb2axi_ctrl #(
           reg_burst_expected   <= f_hburst_len(w_idle_cmd_burst);
           reg_burst_start      <= '0;
           reg_burst_widx       <= '0;
-          reg_burst_fallback   <= 1'b0;
-          reg_burst_term_seen  <= 1'b0;
+          // A first-beat pulse can arrive before the descriptor leaves the FIFO.
+          reg_burst_fallback   <= reg_burst_term_seen;
           reg_burst_err      <= 1'b0;
+          reg_burst_local_rej  <= 1'b0;
         end
       end
 
@@ -860,6 +876,8 @@ module m_ahb2axi_ctrl #(
         reg_burst_term_seen <= 1'b1;
         reg_burst_fallback  <= 1'b1;
       end
+      if (w_cap_local_rej)
+        reg_burst_local_rej <= 1'b1;
 
       if ((reg_fsm_ctrl_current_state == ENUM_ST_WR_CAPTURE) &
           (w_fsm_ctrl_nxt_state == ENUM_ST_WR_BURST)) begin
@@ -904,7 +922,12 @@ module m_ahb2axi_ctrl #(
             reg_burst_err <= reg_burst_err | w_rsp_err_now;
             if (w_more_fallback_beats)
               reg_burst_widx <= reg_burst_widx + 5'd1;
-            else begin
+            else if (reg_burst_local_rej) begin
+              // The rejected beat returns ERROR next, so no OKAY is posted for the prefix.
+              reg_burst_local_rej <= 1'b0;
+              reg_burst_term_seen <= 1'b0;
+              reg_burst_err       <= 1'b0;
+            end else begin
               reg_rsp_valid <= 1'b1;
               reg_rsp_err <= reg_burst_err | w_rsp_err_now;
               reg_rsp_data  <= '0;
@@ -943,8 +966,10 @@ module m_ahb2axi_ctrl #(
         reg_rsp_data  <= '0;
       end
 
-      if (reg_rsp_valid & w_reg_rsp_ready)
+      if (reg_rsp_valid & w_reg_rsp_ready) begin
         reg_rsp_valid <= 1'b0;
+        reg_burst_term_seen <= 1'b0;
+      end
     end
   end
 

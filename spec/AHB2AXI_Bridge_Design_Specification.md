@@ -3,7 +3,7 @@ document_type: asic_ip_design_specification
 document_id: "VLSIT-AHB2AXI-SPEC"
 title: "AHB-to-AXI4 Bridge Design Specification"
 ip_name: "AHB-to-AXI4 Bridge"
-version: "0.1"
+version: "0.2"
 status: "Draft"
 language: "English; RTL baseline SystemVerilog IEEE 1800-2017"
 rtl_rules: "../../spec_template/VLSIT_RTL_Design_Rule.md (VLSIT v2)"
@@ -140,11 +140,11 @@ Each requirement is normative and independently verifiable. Verification shall b
 | REQ-FUNC-002 | AHB address/control shall be sampled only when `HSEL=1`, `HREADY=1`, and `HTRANS` is NONSEQ or SEQ; IDLE/BUSY shall not issue AXI requests. | REF-001 §§3.1, 3.6–3.7 | All | Protocol assertions and directed tests |
 | REQ-FUNC-003 | Each accepted AHB read shall issue exactly one AXI single-beat AR transaction; no read request may be issued before its AHB address is accepted. | DEC-RD-001; REF-002 §§A3.2, A3.4 | All | Scoreboard; TEST-02; no-speculation assertion |
 | REQ-FUNC-004 | AHB SINGLE and undefined-length INCR transfers, and every read beat, shall map to AXI single-beat transactions. | DEC-BURST-001; REF-001 §3.6; REF-002 §A3.4 | All | Burst mapping test; TEST-02/03 |
-| REQ-FUNC-005 | A legal bufferable Normal Write-back fixed write burst of 4, 8 or 16 beats may map to a matching AXI burst only after all data beats are captured and all burst-scoped AXI address attributes are constant. Otherwise, the bridge shall issue ordered AXI single-beat writes. Non-bufferable writes shall use single-beat transactions. | DEC-BURST-001, DEC-BURST-003; REF-001 §§3.6, 3.8–3.9; REF-002 §§A3.4, A8.3 | Write | Attribute-variation and burst scoreboard; TEST-03/04/12 |
+| REQ-FUNC-005 | A complete eligible Normal Write-back fixed write burst of 4, 8 or 16 beats shall map to a matching AXI burst after all data beats are captured and all burst-scoped AXI address attributes are constant, subject to the defensive split in REQ-FUNC-010. Otherwise, the bridge shall issue ordered AXI single-beat writes. Non-bufferable writes shall use single-beat transactions. | DEC-BURST-001, DEC-BURST-003; REF-001 §§3.6, 3.8–3.9; REF-002 §§A3.4, A8.3 | Write | Attribute-variation and burst scoreboard; TEST-03/04/12 |
 | REQ-FUNC-006 | AXI WDATA/WSTRB shall preserve each AHB HWDATA/HWSTRB beat, and WLAST shall identify the final beat of each AXI write transaction. | REF-001 §§2.2, 3.5; REF-002 §§A2.3, A3.4 | All writes | Assertions and byte-lane scoreboard |
 | REQ-FUNC-007 | AHB responses shall remain in transfer order. For an aggregated or multi-single Normal Write-back bufferable burst, all B statuses shall be combined and any error reported on its terminal AHB beat; earlier beats may receive OKAY once safely buffered. | DEC-WERR-001; REF-001 §5.1; REF-002 §A3.4.5 | All writes | Error scoreboard; TEST-03/04/11 |
 | REQ-FUNC-008 | Device memory transfers shall not be merged or have their size changed. Device-E writes shall use ordered AXI single-beat transactions and shall wait for each final-destination BRESP; no early AHB write response is allowed without a visibility guarantee. | REF-001 §3.9.4 | All Device transfers | Device-E and Device-nE tests; TEST-04/11 |
-| REQ-FUNC-009 | An early-terminated AHB fixed write burst shall never produce an incomplete AXI burst. The bridge shall emit any captured but unissued accepted write beats as ordered AXI single-beat transactions without reissuing beats already sent, and hold the terminal AHB response until all corresponding B responses arrive; any non-OKAY status shall be reported on that terminal response. | REF-001 §3.6.2; DEC-BURST-003 | Write | Early-termination scoreboard; TEST-11 |
+| REQ-FUNC-009 | An early-terminated AHB fixed write burst shall never produce an incomplete AXI burst. Drain accepted unissued beats as ordered AXI singles exactly once. On interconnect termination signaled by `i_ahb_burst_end`, hold the original pending data phase and return combined B status on that beat. On rejection of the next beat, drain the accepted prefix before returning ERROR on the rejected beat. | REF-001 §3.6.2; DEC-BURST-003, DEC-BURST-END-001 | Write | Early-termination scoreboard; TEST-11 |
 | REQ-FUNC-010 | No AXI burst shall cross a 4 KiB boundary. If defensive splitting is needed, the bridge shall preserve beat order and aggregate all sub-burst responses onto the final AHB beat. | DEC-BURST-002; REF-002 §A3.4 | Aggregated writes | Boundary and response aggregation checks; TEST-08 |
 | REQ-IF-001 | The single top module `m_ahb2axi_top` shall expose exactly the fixed clock, reset, AHB and AXI ports listed in §6.2. AHB/AXI USER sideband and zero-width optional ports shall not be present. | DEC-SIDE-001; REF-003 PRT-03 | Single top | Elaborated port-list review; TEST-06 |
 | REQ-CLK-001 | The AHB and AXI interfaces shall use the same rising-edge clock input, `i_clk_core`; no second clock port or clock-domain crossing is permitted. | DEC-CLK-001 | All | Port review and single-clock timing checks; TEST-01 |
@@ -153,7 +153,7 @@ Each requirement is normative and independently verifiable. Verification shall b
 | REQ-ERR-002 | HMASTLOCK, HPROT[6]=1, reserved/unsupported HPROT combinations, unsupported HSIZE and misaligned transfers shall return two-cycle AHB ERROR; no AXI request shall be issued for the rejected transfer. | DEC-EXCL-001, DEC-HPROT-001, ASM-ERR-001; REF-001 §§3.8–3.9, 5.1 | All | TEST-05 and negative protocol tests |
 | REQ-PARAM-001 | Read and write ID-count parameters shall be 1..8; each direction shall rotate IDs through 0..count−1 after each completed AXI transaction. ID rotation shall not imply multiple outstanding requests. | DEC-ID-001; REF-002 §A5.1 | All | Parameter elaboration and ID scoreboard |
 | REQ-PERF-001 | For eligible Normal Write-back fixed write bursts, the bridge may accept one AHB beat per `i_clk_core` cycle while buffer capacity is available; terminal completion waits for all required BRESPs. | DEC-PERF-001 | Bufferable fixed writes | Throughput test under bounded response model |
-| REQ-PERF-002 | A single read or single-beat AHB write address request shall meet ≤6 `i_clk_core` cycles from accepted AHB address to AR/AW handshake when the synchronous queue has space and the corresponding AXI READY remains high. For fixed-length writes, the AW timing target starts after the full burst or its early termination has been captured. | DEC-PERF-002 | Conditional | Timestamped latency tests |
+| REQ-PERF-002 | A single read or directly issued write single shall meet ≤6 `i_clk_core` cycles from each accepted AHB address to AR/AW handshake when the synchronous queue has space and the corresponding AXI READY remains high. For a deferred fixed write, the first AW target starts at full capture or at capture of the early-termination event and final valid write data, whichever of those two required early-termination inputs arrives last. | DEC-PERF-002 | Conditional | Timestamped latency tests |
 | REQ-PERF-003 | The bridge shall not guarantee a bound for full transaction completion, AXI response latency, or traffic under external READY/response stalls. | DEC-TIMEOUT-001 | All | Review and unbounded-stall tests |
 | REQ-RTL-001 | RTL shall follow REF-003; the single top module shall contain only structural instances, and each module shall be in a same-named file. | REF-003 HIE-02, HIE-04 | RTL deliverable | RTL rule checker and hierarchy inspection |
 | REQ-REG-001 | The IP shall have no software-visible CSR interface; all configuration is static at elaboration. | DEC-CSR-001 | All | Port-list and register review |
@@ -218,6 +218,7 @@ The diagram shows the single top module, three functional modules, their interna
 | IF-001 | AHB5, IHI 0033 Version C | Subordinate | AHB manager → bridge; bridge → AHB manager | `i_clk_core`, `i_rst_n_core` | Required | CFG-BASE |
 | IF-002 | AXI4, IHI 0022 Issue H.c | Manager | Bridge → AXI Subordinate; AXI Subordinate → bridge | `i_clk_core`, `i_rst_n_core` | Required | CFG-BASE |
 | IF-003 | Shared reset | Active-low | Reset controller → bridge | One reset; asynchronous assert and SoC-synchronized release before the IP boundary | Required | CFG-BASE |
+| IF-004 | Bridge-specific burst end | Active-high pulse | AHB interconnect → bridge | `i_clk_core`, `i_rst_n_core` | Connect on every instance. Tie low when advance termination is disabled. | CFG-BASE |
 
 ### 6.2 Complete port list
 
@@ -236,6 +237,7 @@ No AHB or AXI USER sideband ports are implemented in this IP.
 | `i_rst_n_core` | Input | 1 | Shared active-low bridge reset | CLK-CORE | Reset | 1 after release | Asynchronous assertion; SoC-synchronized deassertion before the IP boundary | CFG-BASE |
 | `i_ahb_hsel` | Input | 1 | Selects this Subordinate | CLK-CORE | Level | 0 | Address phase | CFG-BASE |
 | `i_ahb_hready` | Input | 1 | Global AHB ready qualifier | CLK-CORE | Level | Ignored during bridge reset; externally unconstrained | Address-phase acceptance qualifier | CFG-BASE |
+| `i_ahb_burst_end` | Input | 1 | Terminates the incomplete buffered fixed write whose last accepted beat owns the pending data phase | CLK-CORE | Pulse | 0 | Assert for one rising edge during the targeted data phase, before its completion. Sampling is independent of HREADY. | CFG-BASE |
 | `i_ahb_haddr` | Input | 32 | Byte address | CLK-CORE | Data (valid with `HSEL && HREADY && HTRANS[1]`) | Not applicable: no reset/idle value is defined | Address phase | CFG-BASE |
 | `i_ahb_htrans` | Input | 2 | IDLE/BUSY/NONSEQ/SEQ transfer type | CLK-CORE | Data (valid with `HSEL && HREADY`) | IDLE | Address phase | CFG-BASE |
 | `i_ahb_hwrite` | Input | 1 | 1=write, 0=read | CLK-CORE | Data (valid with address phase) | 0 | Address phase | CFG-BASE |
@@ -290,12 +292,18 @@ No AHB or AXI USER sideband ports are implemented in this IP.
 #### AHB5 acceptance and supported profile
 
 - A transfer is accepted at a rising `i_clk_core` edge when HSEL, HREADY and HTRANS[1] are all 1. Address/control are taken from the address phase; HWDATA/HWSTRB belong to the corresponding data phase. BUSY and IDLE do not create AXI traffic.
-- Supported HSIZE encodings are byte, halfword and word (0, 1, 2). Transfer addresses shall be naturally aligned to HSIZE. HSIZE > 2, misaligned accesses, reserved HBURST values and unsupported/reserved HPROT memory-type encodings return AHB ERROR with no AXI request for the rejected transfer; any earlier accepted write prefix is drained under REQ-FUNC-009.
+- Supported HSIZE encodings are byte, halfword and word (0, 1, 2). Transfer addresses shall be naturally aligned to HSIZE. HSIZE > 2, misaligned accesses and unsupported/reserved HPROT memory-type encodings return AHB ERROR with no AXI request for the rejected transfer. All eight HBURST encodings are defined. Drain any earlier accepted write prefix under REQ-FUNC-009.
 - AHB SINGLE and undefined INCR are converted to AXI single-beat INCR transactions. Fixed INCR4/8/16 and WRAP4/8/16 reads still issue single-beat AR requests.
 - Aggregation is limited to complete legal Normal Write-back fixed write bursts with constant AXI address attributes. Device writes are never merged. If an AHB fixed burst terminates early, drain captured but unissued beats as ordered AXI singles without reissuing beats already sent; never send a short AXI burst in place of the AHB burst.
 - AHB managers must not start an incrementing burst that crosses a 1 KiB boundary (REF-001 §3.6). The bridge additionally keeps every AXI burst within a 4 KiB boundary (REF-002 §A3.4). The approved 4 KiB split is defensive behavior for an out-of-profile address sequence; it does not make an AHB 1 KiB-crossing burst protocol-compliant.
 - HPROT remains constant throughout an AHB burst (REF-001 §3.8). If a burst-scoped AXI address attribute differs between accepted beats, the bridge uses ordered AXI singles. Fixed-length AHB bursts may end early after an error or interconnect termination; any captured but unissued accepted write prefix is drained as AXI singles without reissuing beats already sent; no incomplete AXI burst is issued (REF-001 §3.6.2).
 - The bridge issues no exclusive requests. HMASTLOCK=1 is rejected with AHB ERROR; HEXCL, HMASTER and HEXOKAY are not ports.
+
+#### Interconnect advance termination
+
+For a buffered fixed write, the interconnect asserts `i_ahb_burst_end` for one core-clock cycle in the data phase of the last accepted beat it intends to retain. This beat must be pending, with at least one programmed beat still unaccepted. Assert the pulse before the edge that would otherwise complete the targeted data phase, including its first data-phase cycle if early OKAY would occur there. Present that beat's data and strobes as required by AHB5. Keep the old Manager assigned to the pending response until it completes. At the completion edge the interconnect may present an IDLE or BUSY non-transfer, or begin a new transfer with NONSEQ if it selects this bridge. A BUSY phase on this edge carries no address acceptance and the explicit pulse has already terminated the old burst.
+
+The bridge samples the pulse even when HREADY is low. It captures the targeted data beat once, suppresses early OKAY, drains the accepted prefix as AXI singles, and completes the targeted beat after all corresponding B responses. Any non-OKAY B produces the two-cycle AHB ERROR. The bridge ignores the pulse during reset and outside a pending nonfinal buffered fixed-write data phase. An ordinary next address phase still uses the standard HREADY qualifier.
 
 #### AXI4 channel contract
 
@@ -431,8 +439,8 @@ Cycle detail is shown in the six waveforms below. The user approved this set on 
 - The AHB and AXI sides share one `i_clk_core`; there is no clock ratio or phase relationship to configure.
 - Read requests are serialized. AHB does not accept the next read until the current R data/status returns. This avoids speculative reads and response reordering.
 - Eligible Normal Write-back fixed writes can accept one AHB beat per `i_clk_core` cycle while the 16-entry buffer has room. Device-E and non-bufferable writes wait for each single-beat BRESP; Device-E is not acknowledged before the final destination responds.
-- Single read and single-beat write AR/AW request handshake target: no more than 6 `i_clk_core` cycles from accepted AHB address, provided the synchronous queue has space and the corresponding AXI READY stays high. For fixed-length write bursts, the target starts after full-burst or early-termination capture.
-- For every fixed-length write burst, the AW latency bound begins after the complete AHB burst or its early termination has been captured; the first AHB address is not covered by the six-cycle target. This prevents issuing an AXI burst that cannot be completed if the AHB burst is interrupted.
+- Single read and directly issued write AR/AW request handshake target: no more than 6 `i_clk_core` cycles from each accepted AHB address, provided the synchronous queue has space and the corresponding AXI READY stays high. This applies per beat to Device-E and non-bufferable fixed writes issued as singles.
+- For a deferred fixed write, the first AW latency starts after full capture, or after both the early-termination event and its final valid data beat have been captured. This prevents issuing an AXI burst that cannot be completed if the AHB burst is interrupted.
 - Full completion latency and sustained throughput depend on AXI READY and R/B responses. No response-time guarantee exists. Absolute latency in time units and throughput in MB/s remain TBD until the shared clock frequency is supplied.
 - Read/write arbitration follows AHB acceptance order. Since a transfer is held until its result when required, no later transaction bypasses an unresolved AHB operation.
 
@@ -456,7 +464,7 @@ The bridge uses five synchronous FIFO payload stores from `m_vlsit_sfifo_top` as
 |---|---|---|---|
 | HMASTLOCK=1 | No request for the rejected transfer | Two-cycle ERROR | Transfer rejected; drain any accepted write prefix before terminal response |
 | HPROT[6]=1 or unsupported/reserved HPROT | No request for the rejected transfer | Two-cycle ERROR | No AXI side effect for rejected beat; drain any accepted write prefix |
-| HSIZE>2, misalignment, reserved HBURST | No request for the rejected transfer | Two-cycle ERROR | No AXI side effect for rejected beat; drain any accepted write prefix |
+| HSIZE>2 or misalignment | No request for the rejected transfer | Two-cycle ERROR | No AXI side effect for rejected beat. Drain any accepted write prefix. |
 | AXI RRESP=SLVERR/DECERR/EXOKAY | Yes | Two-cycle ERROR response for read | Consume R beat; report mapped error |
 | AXI BRESP=SLVERR/DECERR/EXOKAY | Yes | Two-cycle ERROR for a single write, or terminal AHB beat of a Normal Write-back burst handled as an AXI burst/singles | Earlier buffered beats remain acknowledged; terminal status reflects all B responses |
 | AXI READY low | Request may be pending | AHB waits subject to buffering contract | Hold VALID/payload stable until handshake |
@@ -518,13 +526,13 @@ Verification is specification-first and implementation-independent. The golden r
 | TEST-02 | SINGLE and fixed INCR/WRAP reads, R backpressure, OKAY/SLVERR/DECERR; HTRANS BUSY/IDLE | One AR single per accepted read beat; no speculative AR; proper HRESP | REQ-FUNC-002/003/004, REQ-ERR-001 |
 | TEST-03 | Normal Write-back bufferable INCR4/8/16 and WRAP4/8/16 writes with varied HWSTRB | Full burst captured before AW; correct AWLEN/BURST, WDATA/WSTRB/WLAST | REQ-FUNC-005/006/007, REQ-PERF-001 |
 | TEST-04 | Non-bufferable, Device-nE and Device-E writes; undefined INCR; B backpressure/errors | Ordered AXI singles; Device-E waits for final-destination BRESP | REQ-FUNC-004/005/008, REQ-ERR-001 |
-| TEST-05 | HMASTLOCK, HPROT[6], unsupported HPROT/HSIZE/alignment/HBURST | Two-cycle AHB ERROR, no AXI VALID | REQ-ERR-002 |
+| TEST-05 | HMASTLOCK, HPROT[6], unsupported HPROT or HSIZE, and misalignment | Two-cycle AHB ERROR, no AXI request for the rejected transfer | REQ-ERR-002 |
 | TEST-06 | Fixed top-level interface elaboration | Exactly one top module and the fixed AHB/AXI/clock/reset port list; no USER sideband ports | REQ-IF-001 |
 | TEST-07 | AXI READY stalls and delayed/missing R/B responses | VALID/payload stable; no completion bound asserted; no internal timeout | REQ-PERF-002/003 |
 | TEST-08 | Defensive out-of-profile write sequence crossing 4 KiB | AXI sub-bursts do not cross 4 KiB; BRESP statuses aggregate on final AHB beat | REQ-FUNC-010 |
 | TEST-09 | ID counts 1 and 8 in both directions | IDs rotate in range after each completed AXI transaction | REQ-PARAM-001 |
 | TEST-10 | Independent AHB/AXI protocol compliance checks | No violation on legal traffic; injected endpoint violations are reported | REF-001, REF-002 |
-| TEST-11 | Early termination of a fixed write burst after buffered beats | No incomplete AXI burst; captured, unissued prefix drains as ordered singles without duplicate issue; terminal response reflects B statuses | REQ-FUNC-007/008/009 |
+| TEST-11 | Pulse `i_ahb_burst_end` during a pending nonfinal buffered write beat, or reject the next beat of a partial burst | Drain the captured prefix as ordered singles exactly once. The signaled pending beat or the rejected next beat owns the respective final response. | REQ-FUNC-007/008/009; REQ-PERF-002 |
 | TEST-12 | Change a burst-scoped AXI address attribute between accepted beats | Fall back to ordered AXI singles while preserving address attributes and data order | REQ-FUNC-005/006 |
 
 ### 15.3 Assertions and coverage
@@ -642,13 +650,14 @@ No product-behavior choice remains open. The clock frequency is intentionally TB
 | DEC-SIDE-001 | Exclude all AHB/AXI USER sideband signals and expose one fixed top-level port profile. | User selection |
 | DEC-HPROT-001 | HPROT[6]=1 rejected; apply the explicit §6.3 product mapping for other legal attributes. | User selection |
 | DEC-RD-001 | Strict no-speculation; every accepted AHB read becomes one AXI single-beat read. | User selection |
-| DEC-BURST-001 | Undefined INCR becomes single-beat AXI transactions; eligible fixed bufferable Normal Write-back writes may aggregate up to 16 beats. | User selection |
+| DEC-BURST-001 | Undefined INCR becomes single-beat AXI transactions. Complete eligible fixed bufferable Normal Write-back writes aggregate up to 16 beats, subject to the approved defensive split. | User selection |
 | DEC-BURST-002 | Split an AXI burst at 4 KiB if needed; aggregate sub-burst responses. | User selection |
 | DEC-BURST-003 | Apply AHB5 Device no-merge/size/order rules; aggregate only Normal Write-back bursts with constant AXI address attributes; drain captured, unissued beats on early termination without reissuing completed beats. | REF-001 §§3.6.2, 3.8–3.9; REF-002 §§A3.4, A8.3 |
+| DEC-BURST-END-001 | Add the advance termination input defined in §6.3. Interconnect preemption completes on the original pending beat. Local rejection completes on the rejected beat. | User selection, 2026-12-16 |
 | DEC-WERR-001 | Eligible Normal Write-back bufferable fixed-write errors are reported at the terminal AHB beat; Device-E and non-bufferable writes wait for BRESP per beat. | User selection, constrained by REF-001 §3.9.4 |
 | DEC-ID-001 | Configurable read/write ID counts, 1..8, rotate after each completed AXI transaction; no outstanding-throughput claim. | User selection |
 | DEC-PERF-001 | Eligible Normal Write-back burst may buffer one AHB write beat per `i_clk_core` while space exists; no universal completion throughput claim. | User selection |
-| DEC-PERF-002 | ≤6 `i_clk_core` request issue cycles with queue space/READY high; fixed-burst AW timing starts after full capture or early termination. | User selection |
+| DEC-PERF-002 | ≤6 `i_clk_core` request issue cycles with queue space and READY high. Start at each address acceptance for directly issued singles, or at full capture or early-termination capture for deferred fixed writes under §10.4. | User selection |
 | DEC-ERR-001 | AXI non-OKAY, including unexpected EXOKAY, maps to two-cycle AHB ERROR. | User selection |
 | DEC-TIMEOUT-001 | No internal timeout; wait indefinitely for missing AXI response. | User selection |
 | DEC-CSR-001 | No CSR; static parameters only. | User selection |

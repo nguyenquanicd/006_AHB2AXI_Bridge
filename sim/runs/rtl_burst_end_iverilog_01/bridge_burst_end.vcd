@@ -1,0 +1,132 @@
+$date
+	Wed Dec 16 20:58:32 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_bridge_burst_end $end
+$var wire 1 ! wvalid $end
+$var wire 4 " wstrb [3:0] $end
+$var wire 1 # wlast $end
+$var wire 32 $ wdata [31:0] $end
+$var wire 1 % hresp $end
+$var wire 1 & hready $end
+$var wire 1 ' bready $end
+$var wire 1 ( awvalid $end
+$var wire 3 ) awsize [2:0] $end
+$var wire 8 * awlen [7:0] $end
+$var wire 3 + awid [2:0] $end
+$var wire 2 , awburst [1:0] $end
+$var wire 32 - awaddr [31:0] $end
+$var wire 1 . arvalid $end
+$var parameter 32 / BASE_ADDR $end
+$var parameter 32 0 BASE_DATA $end
+$var reg 3 1 bid [2:0] $end
+$var reg 2 2 bresp [1:0] $end
+$var reg 1 3 burst_end $end
+$var reg 1 4 bvalid $end
+$var reg 1 5 clk $end
+$var reg 32 6 haddr [31:0] $end
+$var reg 1 7 hsel $end
+$var reg 2 8 htrans [1:0] $end
+$var reg 32 9 hwdata [31:0] $end
+$var reg 1 : rst_n $end
+$var integer 32 ; aw_count [31:0] $end
+$var integer 32 < b_count [31:0] $end
+$var integer 32 = beat_count [31:0] $end
+$var integer 32 > case_id [31:0] $end
+$var integer 32 ? error_cycles [31:0] $end
+$var reg 1 @ inject_error $end
+$var integer 32 A response_count [31:0] $end
+$var reg 1 B terminate $end
+$var integer 32 C w_count [31:0] $end
+$var integer 32 D wlast_count [31:0] $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b10101011111000000001001000000000 0
+b100000000 /
+$end
+#0
+$dumpvars
+b0 D
+b0 C
+1B
+b0 A
+1@
+b0 ?
+b10 >
+b10 =
+b0 <
+b0 ;
+0:
+b0 9
+b0 8
+07
+b0 6
+05
+04
+03
+b0 2
+b0 1
+0.
+b0 -
+b1 ,
+bx +
+b0 *
+b0 )
+0(
+0'
+1&
+0%
+bx $
+0#
+bx "
+0!
+$end
+#5000
+b0 +
+15
+#10000
+b10 2
+05
+#15000
+15
+#20000
+05
+#25000
+15
+#30000
+1:
+05
+#35000
+15
+#40000
+b10 8
+b100000000 6
+17
+05
+#45000
+1&
+15
+#50000
+b11 8
+b100000100 6
+b10101011111000000001001000000000 9
+05
+#55000
+15
+#60000
+13
+b1 8
+b100001000 6
+b10101011111000000001001000000001 9
+05
+#65000
+b1011 "
+b10101011111000000001001000000000 $
+15

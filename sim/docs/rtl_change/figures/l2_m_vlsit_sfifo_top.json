@@ -1,0 +1,51 @@
+{
+  "title": "Children of m_vlsit_sfifo_top (rtl/m_vlsit_sfifo_top.sv)",
+  "out_name": "l2_m_vlsit_sfifo_top.drawio",
+  "layout": {
+    "allow_crossings": true
+  },
+  "nodes": [
+    {
+      "id": "I_u_vlsit_sfifo_wr",
+      "kind": "block",
+      "text": "u_vlsit_sfifo_wr\nm_vlsit_sfifo_wr"
+    },
+    {
+      "id": "I_u_vlsit_sfifo_rd",
+      "kind": "block",
+      "text": "u_vlsit_sfifo_rd\nm_vlsit_sfifo_rd"
+    },
+    {
+      "id": "I_u_vlsit_sfifo_mem",
+      "kind": "block",
+      "text": "u_vlsit_sfifo_mem\nm_vlsit_sfifo_mem"
+    }
+  ],
+  "edges": [
+    {
+      "src": "I_u_vlsit_sfifo_mem",
+      "dst": "I_u_vlsit_sfifo_rd",
+      "label": "w_mem_rd_data"
+    },
+    {
+      "src": "I_u_vlsit_sfifo_rd",
+      "dst": "I_u_vlsit_sfifo_mem",
+      "label": "w_mem_rd_addr"
+    },
+    {
+      "src": "I_u_vlsit_sfifo_rd",
+      "dst": "I_u_vlsit_sfifo_wr",
+      "label": "w_ack_rd, w_rd_ptr"
+    },
+    {
+      "src": "I_u_vlsit_sfifo_wr",
+      "dst": "I_u_vlsit_sfifo_mem",
+      "label": "w_mem_wr_addr, w_mem_wr_data +1"
+    },
+    {
+      "src": "I_u_vlsit_sfifo_wr",
+      "dst": "I_u_vlsit_sfifo_rd",
+      "label": "w_req_wr, w_wr_ptr"
+    }
+  ]
+}

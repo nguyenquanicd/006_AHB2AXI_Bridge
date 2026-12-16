@@ -1,0 +1,9 @@
+{
+  "disk_free_before_bytes": 9353170944,
+  "peak_ram": "not measured",
+  "concurrency": 1,
+  "waveform_scope": "testbench top-level bus signals",
+  "waveform_window": "reset through case completion or first failing check",
+  "disk_free_after_bytes": 9351811072,
+  "output_bytes_before_metadata": 746206
+}

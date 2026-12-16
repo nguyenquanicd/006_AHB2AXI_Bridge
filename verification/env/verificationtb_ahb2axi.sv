@@ -176,6 +176,9 @@ module tb_ahb2axi;
     .i_ahb_hprot      (i_ahb_hprot),
     .i_ahb_hnonsec    (i_ahb_hnonsec),
     .i_ahb_hmastlock  (i_ahb_hmastlock),
+`ifndef AHB2AXI_LEGACY_PORTS
+    .i_ahb_burst_end  (1'b0),
+`endif
     .i_ahb_hwdata     (i_ahb_hwdata),
     .i_ahb_hwstrb     (i_ahb_hwstrb),
     .o_ahb_hreadyout  (o_ahb_hreadyout),

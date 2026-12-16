@@ -26,6 +26,7 @@ module m_ahb2axi_top #(
   // AHB5 subordinate interface
   input  wire         i_ahb_hsel,
   input  wire         i_ahb_hready,
+  input  wire         i_ahb_burst_end,
   input  wire  [31:0] i_ahb_haddr,
   input  wire  [1:0]  i_ahb_htrans,
   input  wire         i_ahb_hwrite,
@@ -95,6 +96,7 @@ module m_ahb2axi_top #(
     .i_rst_n_core     (i_rst_n_core),
     .i_ahb_hsel       (i_ahb_hsel),
     .i_ahb_hready     (i_ahb_hready),
+    .i_ahb_burst_end  (i_ahb_burst_end),
     .i_ahb_haddr      (i_ahb_haddr),
     .i_ahb_htrans     (i_ahb_htrans),
     .i_ahb_hwrite     (i_ahb_hwrite),

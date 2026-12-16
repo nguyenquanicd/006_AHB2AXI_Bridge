@@ -1,0 +1,9 @@
+{
+  "tool": "verilator",
+  "baseline_exit": 0,
+  "modified_exit": 0,
+  "baseline_diagnostics": 35,
+  "modified_diagnostics": 35,
+  "new_diagnostics": [],
+  "removed_diagnostics": []
+}

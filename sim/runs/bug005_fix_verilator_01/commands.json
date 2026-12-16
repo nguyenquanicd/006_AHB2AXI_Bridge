@@ -1,0 +1,105 @@
+{
+  "seed": 0,
+  "commands": [
+    {
+      "argv": [
+        "C:\\Users\\PC\\Tools\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+        "--version"
+      ],
+      "cwd": "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bug005_fix_verilator_01",
+      "log": "version.log",
+      "timeout_s": 15,
+      "exit": 0
+    },
+    {
+      "argv": [
+        "C:\\Users\\PC\\Tools\\msys64\\ucrt64\\bin\\verilator_bin.exe",
+        "--cc",
+        "--main",
+        "--timing",
+        "--trace",
+        "--trace-depth",
+        "3",
+        "-Wno-fatal",
+        "--top-module",
+        "tb_hready_local_reject",
+        "--Mdir",
+        "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bug005_fix_verilator_01\\obj",
+        "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\rtl\\m_ahb2axi_ahb_if.sv",
+        "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\rtl\\m_ahb2axi_axi_if.sv",
+        "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\002_SyncFIFO\\rtl\\m_vlsit_sfifo_mem.sv",
+        "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\002_SyncFIFO\\rtl\\m_vlsit_sfifo_rd.sv",
+        "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\002_SyncFIFO\\rtl\\m_vlsit_sfifo_wr.sv",
+        "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\002_SyncFIFO\\rtl\\m_vlsit_sfifo_top.sv",
+        "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\rtl\\m_ahb2axi_ctrl.sv",
+        "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\rtl\\m_ahb2axi_top.sv",
+        "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\tests\\tb_hready_local_reject.sv"
+      ],
+      "cwd": "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bug005_fix_verilator_01",
+      "log": "elaboration.log",
+      "timeout_s": 60,
+      "exit": 0
+    },
+    {
+      "argv": [
+        "C:\\Users\\PC\\Tools\\msys64\\ucrt64\\bin\\g++.exe",
+        "-std=c++20",
+        "-pthread",
+        "-O0",
+        "-DVL_TIME_CONTEXT",
+        "-DVM_TIMING=1",
+        "-DVM_TRACE=1",
+        "-DVM_TRACE_VCD=1",
+        "-I",
+        "C:\\Users\\PC\\Tools\\msys64\\ucrt64\\share\\verilator\\include",
+        "-I",
+        "C:\\Users\\PC\\Tools\\msys64\\ucrt64\\share\\verilator\\include\\vltstd",
+        "-I",
+        "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bug005_fix_verilator_01\\obj",
+        "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bug005_fix_verilator_01\\obj\\model.cpp",
+        "C:\\Users\\PC\\Tools\\msys64\\ucrt64\\share\\verilator\\include\\verilated.cpp",
+        "C:\\Users\\PC\\Tools\\msys64\\ucrt64\\share\\verilator\\include\\verilated_timing.cpp",
+        "C:\\Users\\PC\\Tools\\msys64\\ucrt64\\share\\verilator\\include\\verilated_threads.cpp",
+        "C:\\Users\\PC\\Tools\\msys64\\ucrt64\\share\\verilator\\include\\verilated_vcd_c.cpp",
+        "-o",
+        "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bug005_fix_verilator_01\\sim.exe"
+      ],
+      "cwd": "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bug005_fix_verilator_01",
+      "log": "compile.log",
+      "timeout_s": 180,
+      "exit": 0
+    },
+    {
+      "argv": [
+        "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bug005_fix_verilator_01\\sim.exe"
+      ],
+      "cwd": "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bug005_fix_verilator_01\\aligned_control",
+      "log": "run.log",
+      "timeout_s": 10,
+      "exit": 0
+    },
+    {
+      "argv": [
+        "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bug005_fix_verilator_01\\sim.exe",
+        "+MISALIGN"
+      ],
+      "cwd": "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bug005_fix_verilator_01\\misaligned_seq",
+      "log": "run.log",
+      "timeout_s": 10,
+      "exit": 0
+    }
+  ],
+  "inputs_sha256": {
+    "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\spec\\AHB2AXI_Bridge_Design_Specification.md": "9a496f589b29f1664eb446e269ecbd9f05db6a5c4619c37d653a9583b61ea854",
+    "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\rtl\\filelist.f": "2e0ead45cfe2ae605e1bd39a9825735d14a2f88a56310be7c6b4cdc4eaa88ebc",
+    "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\tests\\tb_hready_local_reject.sv": "0b087045164d9e3080ceb2a5f4dac3a0fb2151e59e806ec3dbea4b9d5b7c9a82",
+    "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\rtl\\m_ahb2axi_ahb_if.sv": "4ca7c7a90d443fd5904a2da09bbb758ed5bd5c057dd4b120a96ea19e4fe1b7e6",
+    "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\rtl\\m_ahb2axi_axi_if.sv": "33d7b485debd63c3d40fafeb5c0aba5f4d79ed52b10836ae30559fa5a4baed66",
+    "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\002_SyncFIFO\\rtl\\m_vlsit_sfifo_mem.sv": "1a57776cd7917522abf0a0ff2db1cb9078dfaf4f97592c4eb086953768a15927",
+    "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\002_SyncFIFO\\rtl\\m_vlsit_sfifo_rd.sv": "759df41cbf85f2b769f98759ab28234a603f78c050908403d1c30a0b09886a19",
+    "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\002_SyncFIFO\\rtl\\m_vlsit_sfifo_wr.sv": "c525caf7bc4f60c2f42e7b344c528810783e6e049c8122729be08c8b8f17fe21",
+    "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\002_SyncFIFO\\rtl\\m_vlsit_sfifo_top.sv": "1260a9ab8e001113827ed9a941f70124f0c288f707d0095d5623394ee9ef7203",
+    "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\rtl\\m_ahb2axi_ctrl.sv": "edea2c56eb920d0ecbaabf0b55edb15c64192624dc2b60d13d40ed1c576e0104",
+    "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\rtl\\m_ahb2axi_top.sv": "378b15ea2ad99d736e8eca88847ec9761f2bce50b9dada4b4dcf6f716cc24070"
+  }
+}

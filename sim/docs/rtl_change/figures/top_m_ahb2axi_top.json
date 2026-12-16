@@ -1,0 +1,36 @@
+{
+  "title": "Children of m_ahb2axi_top (rtl/m_ahb2axi_top.sv)",
+  "out_name": "top_m_ahb2axi_top.drawio",
+  "layout": {
+    "allow_crossings": true
+  },
+  "nodes": [
+    {
+      "id": "PIN",
+      "kind": "start",
+      "text": "inputs of m_ahb2axi_top"
+    },
+    {
+      "id": "I_u_ahb2axi_ctrl",
+      "kind": "block",
+      "text": "u_ahb2axi_ctrl\nm_ahb2axi_ctrl"
+    },
+    {
+      "id": "POUT",
+      "kind": "end",
+      "text": "outputs of m_ahb2axi_top"
+    }
+  ],
+  "edges": [
+    {
+      "src": "PIN",
+      "dst": "I_u_ahb2axi_ctrl",
+      "label": "i_ahb_haddr, i_ahb_hburst +23"
+    },
+    {
+      "src": "I_u_ahb2axi_ctrl",
+      "dst": "POUT",
+      "label": "o_ahb_hrdata, o_ahb_hreadyout +25"
+    }
+  ]
+}

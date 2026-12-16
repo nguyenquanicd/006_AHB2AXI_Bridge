@@ -1,0 +1,4369 @@
+{
+  "root": [
+    "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\rtl",
+    "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\002_SyncFIFO\\rtl"
+  ],
+  "top": "m_ahb2axi_top",
+  "top_candidates": [
+    "m_ahb2axi_top"
+  ],
+  "files": [
+    "rtl/m_ahb2axi_ahb_if.sv",
+    "rtl/m_ahb2axi_axi_if.sv",
+    "rtl/m_ahb2axi_ctrl.sv",
+    "rtl/m_ahb2axi_top.sv",
+    "rtl/m_vlsit_sfifo_mem.sv",
+    "rtl/m_vlsit_sfifo_rd.sv",
+    "rtl/m_vlsit_sfifo_top.sv",
+    "rtl/m_vlsit_sfifo_wr.sv"
+  ],
+  "unresolved_instances": [
+    {
+      "parent": "m_vlsit_sfifo_mem",
+      "inst": "u_vlsit_sfifo_ram_macro",
+      "module": "m_vlsit_sfifo_ram_macro",
+      "file": "rtl/m_vlsit_sfifo_mem.sv",
+      "line": 75
+    }
+  ],
+  "hierarchy": {
+    "module": "m_ahb2axi_top",
+    "children": [
+      {
+        "inst": "u_ahb2axi_ctrl",
+        "module": "m_ahb2axi_ctrl",
+        "file": "rtl/m_ahb2axi_top.sv",
+        "line": 90,
+        "count": 1,
+        "count_expr": "",
+        "conditional": false,
+        "param_overrides": [
+          {
+            "name": "PARA_RD_ID_COUNT",
+            "value": "PARA_RD_ID_COUNT"
+          },
+          {
+            "name": "PARA_WR_ID_COUNT",
+            "value": "PARA_WR_ID_COUNT"
+          }
+        ],
+        "children": [
+          {
+            "inst": "u_ahb2axi_ahb_if",
+            "module": "m_ahb2axi_ahb_if",
+            "file": "rtl/m_ahb2axi_ctrl.sv",
+            "line": 952,
+            "count": 1,
+            "count_expr": "",
+            "conditional": false,
+            "param_overrides": [],
+            "children": []
+          },
+          {
+            "inst": "u_ahb2axi_axi_if",
+            "module": "m_ahb2axi_axi_if",
+            "file": "rtl/m_ahb2axi_ctrl.sv",
+            "line": 990,
+            "count": 1,
+            "count_expr": "",
+            "conditional": false,
+            "param_overrides": [],
+            "children": []
+          },
+          {
+            "inst": "u_vlsit_sfifo_top_0",
+            "module": "m_vlsit_sfifo_top",
+            "file": "rtl/m_ahb2axi_ctrl.sv",
+            "line": 1063,
+            "count": 1,
+            "count_expr": "",
+            "conditional": false,
+            "param_overrides": [
+              {
+                "name": "PARA_SFIFO_DEPTH",
+                "value": "LPARA_CMD_DEPTH"
+              },
+              {
+                "name": "PARA_SFIFO_DATA_W",
+                "value": "LPARA_CMD_W"
+              }
+            ],
+            "children": [
+              {
+                "inst": "u_vlsit_sfifo_wr",
+                "module": "m_vlsit_sfifo_wr",
+                "file": "rtl/m_vlsit_sfifo_top.sv",
+                "line": 82,
+                "count": 1,
+                "count_expr": "",
+                "conditional": false,
+                "param_overrides": [
+                  {
+                    "name": "PARA_SFIFO_DEPTH",
+                    "value": "PARA_SFIFO_DEPTH"
+                  },
+                  {
+                    "name": "PARA_SFIFO_DATA_W",
+                    "value": "PARA_SFIFO_DATA_W"
+                  },
+                  {
+                    "name": "PARA_SFIFO_PTR_RETIME",
+                    "value": "PARA_SFIFO_PTR_RETIME"
+                  }
+                ],
+                "children": []
+              },
+              {
+                "inst": "u_vlsit_sfifo_rd",
+                "module": "m_vlsit_sfifo_rd",
+                "file": "rtl/m_vlsit_sfifo_top.sv",
+                "line": 107,
+                "count": 1,
+                "count_expr": "",
+                "conditional": false,
+                "param_overrides": [
+                  {
+                    "name": "PARA_SFIFO_DEPTH",
+                    "value": "PARA_SFIFO_DEPTH"
+                  },
+                  {
+                    "name": "PARA_SFIFO_DATA_W",
+                    "value": "PARA_SFIFO_DATA_W"
+                  },
+                  {
+                    "name": "PARA_SFIFO_PTR_RETIME",
+                    "value": "PARA_SFIFO_PTR_RETIME"
+                  }
+                ],
+                "children": []
+              },
+              {
+                "inst": "u_vlsit_sfifo_mem",
+                "module": "m_vlsit_sfifo_mem",
+                "file": "rtl/m_vlsit_sfifo_top.sv",
+                "line": 130,
+                "count": 1,
+                "count_expr": "",
+                "conditional": false,
+                "param_overrides": [
+                  {
+                    "name": "PARA_SFIFO_DEPTH",
+                    "value": "PARA_SFIFO_DEPTH"
+                  },
+                  {
+                    "name": "PARA_SFIFO_DATA_W",
+                    "value": "PARA_SFIFO_DATA_W"
+                  },
+                  {
+                    "name": "PARA_SFIFO_MEM_USE_MACRO",
+                    "value": "PARA_SFIFO_MEM_USE_MACRO"
+                  }
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "inst": "u_vlsit_sfifo_top_1",
+            "module": "m_vlsit_sfifo_top",
+            "file": "rtl/m_ahb2axi_ctrl.sv",
+            "line": 1087,
+            "count": 1,
+            "count_expr": "",
+            "conditional": false,
+            "param_overrides": [
+              {
+                "name": "PARA_SFIFO_DEPTH",
+                "value": "LPARA_DATA_DEPTH"
+              },
+              {
+                "name": "PARA_SFIFO_DATA_W",
+                "value": "LPARA_DATA_W"
+              }
+            ],
+            "children": [
+              {
+                "inst": "u_vlsit_sfifo_wr",
+                "module": "m_vlsit_sfifo_wr",
+                "file": "rtl/m_vlsit_sfifo_top.sv",
+                "line": 82,
+                "count": 1,
+                "count_expr": "",
+                "conditional": false,
+                "param_overrides": [
+                  {
+                    "name": "PARA_SFIFO_DEPTH",
+                    "value": "PARA_SFIFO_DEPTH"
+                  },
+                  {
+                    "name": "PARA_SFIFO_DATA_W",
+                    "value": "PARA_SFIFO_DATA_W"
+                  },
+                  {
+                    "name": "PARA_SFIFO_PTR_RETIME",
+                    "value": "PARA_SFIFO_PTR_RETIME"
+                  }
+                ],
+                "children": []
+              },
+              {
+                "inst": "u_vlsit_sfifo_rd",
+                "module": "m_vlsit_sfifo_rd",
+                "file": "rtl/m_vlsit_sfifo_top.sv",
+                "line": 107,
+                "count": 1,
+                "count_expr": "",
+                "conditional": false,
+                "param_overrides": [
+                  {
+                    "name": "PARA_SFIFO_DEPTH",
+                    "value": "PARA_SFIFO_DEPTH"
+                  },
+                  {
+                    "name": "PARA_SFIFO_DATA_W",
+                    "value": "PARA_SFIFO_DATA_W"
+                  },
+                  {
+                    "name": "PARA_SFIFO_PTR_RETIME",
+                    "value": "PARA_SFIFO_PTR_RETIME"
+                  }
+                ],
+                "children": []
+              },
+              {
+                "inst": "u_vlsit_sfifo_mem",
+                "module": "m_vlsit_sfifo_mem",
+                "file": "rtl/m_vlsit_sfifo_top.sv",
+                "line": 130,
+                "count": 1,
+                "count_expr": "",
+                "conditional": false,
+                "param_overrides": [
+                  {
+                    "name": "PARA_SFIFO_DEPTH",
+                    "value": "PARA_SFIFO_DEPTH"
+                  },
+                  {
+                    "name": "PARA_SFIFO_DATA_W",
+                    "value": "PARA_SFIFO_DATA_W"
+                  },
+                  {
+                    "name": "PARA_SFIFO_MEM_USE_MACRO",
+                    "value": "PARA_SFIFO_MEM_USE_MACRO"
+                  }
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "inst": "u_vlsit_sfifo_top_2",
+            "module": "m_vlsit_sfifo_top",
+            "file": "rtl/m_ahb2axi_ctrl.sv",
+            "line": 1111,
+            "count": 1,
+            "count_expr": "",
+            "conditional": false,
+            "param_overrides": [
+              {
+                "name": "PARA_SFIFO_DEPTH",
+                "value": "LPARA_CMD_DEPTH"
+              },
+              {
+                "name": "PARA_SFIFO_DATA_W",
+                "value": "LPARA_CMD_W"
+              }
+            ],
+            "children": [
+              {
+                "inst": "u_vlsit_sfifo_wr",
+                "module": "m_vlsit_sfifo_wr",
+                "file": "rtl/m_vlsit_sfifo_top.sv",
+                "line": 82,
+                "count": 1,
+                "count_expr": "",
+                "conditional": false,
+                "param_overrides": [
+                  {
+                    "name": "PARA_SFIFO_DEPTH",
+                    "value": "PARA_SFIFO_DEPTH"
+                  },
+                  {
+                    "name": "PARA_SFIFO_DATA_W",
+                    "value": "PARA_SFIFO_DATA_W"
+                  },
+                  {
+                    "name": "PARA_SFIFO_PTR_RETIME",
+                    "value": "PARA_SFIFO_PTR_RETIME"
+                  }
+                ],
+                "children": []
+              },
+              {
+                "inst": "u_vlsit_sfifo_rd",
+                "module": "m_vlsit_sfifo_rd",
+                "file": "rtl/m_vlsit_sfifo_top.sv",
+                "line": 107,
+                "count": 1,
+                "count_expr": "",
+                "conditional": false,
+                "param_overrides": [
+                  {
+                    "name": "PARA_SFIFO_DEPTH",
+                    "value": "PARA_SFIFO_DEPTH"
+                  },
+                  {
+                    "name": "PARA_SFIFO_DATA_W",
+                    "value": "PARA_SFIFO_DATA_W"
+                  },
+                  {
+                    "name": "PARA_SFIFO_PTR_RETIME",
+                    "value": "PARA_SFIFO_PTR_RETIME"
+                  }
+                ],
+                "children": []
+              },
+              {
+                "inst": "u_vlsit_sfifo_mem",
+                "module": "m_vlsit_sfifo_mem",
+                "file": "rtl/m_vlsit_sfifo_top.sv",
+                "line": 130,
+                "count": 1,
+                "count_expr": "",
+                "conditional": false,
+                "param_overrides": [
+                  {
+                    "name": "PARA_SFIFO_DEPTH",
+                    "value": "PARA_SFIFO_DEPTH"
+                  },
+                  {
+                    "name": "PARA_SFIFO_DATA_W",
+                    "value": "PARA_SFIFO_DATA_W"
+                  },
+                  {
+                    "name": "PARA_SFIFO_MEM_USE_MACRO",
+                    "value": "PARA_SFIFO_MEM_USE_MACRO"
+                  }
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "inst": "u_vlsit_sfifo_top_3",
+            "module": "m_vlsit_sfifo_top",
+            "file": "rtl/m_ahb2axi_ctrl.sv",
+            "line": 1135,
+            "count": 1,
+            "count_expr": "",
+            "conditional": false,
+            "param_overrides": [
+              {
+                "name": "PARA_SFIFO_DEPTH",
+                "value": "LPARA_RSP_DEPTH"
+              },
+              {
+                "name": "PARA_SFIFO_DATA_W",
+                "value": "LPARA_RD_RSP_W"
+              }
+            ],
+            "children": [
+              {
+                "inst": "u_vlsit_sfifo_wr",
+                "module": "m_vlsit_sfifo_wr",
+                "file": "rtl/m_vlsit_sfifo_top.sv",
+                "line": 82,
+                "count": 1,
+                "count_expr": "",
+                "conditional": false,
+                "param_overrides": [
+                  {
+                    "name": "PARA_SFIFO_DEPTH",
+                    "value": "PARA_SFIFO_DEPTH"
+                  },
+                  {
+                    "name": "PARA_SFIFO_DATA_W",
+                    "value": "PARA_SFIFO_DATA_W"
+                  },
+                  {
+                    "name": "PARA_SFIFO_PTR_RETIME",
+                    "value": "PARA_SFIFO_PTR_RETIME"
+                  }
+                ],
+                "children": []
+              },
+              {
+                "inst": "u_vlsit_sfifo_rd",
+                "module": "m_vlsit_sfifo_rd",
+                "file": "rtl/m_vlsit_sfifo_top.sv",
+                "line": 107,
+                "count": 1,
+                "count_expr": "",
+                "conditional": false,
+                "param_overrides": [
+                  {
+                    "name": "PARA_SFIFO_DEPTH",
+                    "value": "PARA_SFIFO_DEPTH"
+                  },
+                  {
+                    "name": "PARA_SFIFO_DATA_W",
+                    "value": "PARA_SFIFO_DATA_W"
+                  },
+                  {
+                    "name": "PARA_SFIFO_PTR_RETIME",
+                    "value": "PARA_SFIFO_PTR_RETIME"
+                  }
+                ],
+                "children": []
+              },
+              {
+                "inst": "u_vlsit_sfifo_mem",
+                "module": "m_vlsit_sfifo_mem",
+                "file": "rtl/m_vlsit_sfifo_top.sv",
+                "line": 130,
+                "count": 1,
+                "count_expr": "",
+                "conditional": false,
+                "param_overrides": [
+                  {
+                    "name": "PARA_SFIFO_DEPTH",
+                    "value": "PARA_SFIFO_DEPTH"
+                  },
+                  {
+                    "name": "PARA_SFIFO_DATA_W",
+                    "value": "PARA_SFIFO_DATA_W"
+                  },
+                  {
+                    "name": "PARA_SFIFO_MEM_USE_MACRO",
+                    "value": "PARA_SFIFO_MEM_USE_MACRO"
+                  }
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "inst": "u_vlsit_sfifo_top_4",
+            "module": "m_vlsit_sfifo_top",
+            "file": "rtl/m_ahb2axi_ctrl.sv",
+            "line": 1159,
+            "count": 1,
+            "count_expr": "",
+            "conditional": false,
+            "param_overrides": [
+              {
+                "name": "PARA_SFIFO_DEPTH",
+                "value": "LPARA_RSP_DEPTH"
+              },
+              {
+                "name": "PARA_SFIFO_DATA_W",
+                "value": "LPARA_WR_RSP_W"
+              }
+            ],
+            "children": [
+              {
+                "inst": "u_vlsit_sfifo_wr",
+                "module": "m_vlsit_sfifo_wr",
+                "file": "rtl/m_vlsit_sfifo_top.sv",
+                "line": 82,
+                "count": 1,
+                "count_expr": "",
+                "conditional": false,
+                "param_overrides": [
+                  {
+                    "name": "PARA_SFIFO_DEPTH",
+                    "value": "PARA_SFIFO_DEPTH"
+                  },
+                  {
+                    "name": "PARA_SFIFO_DATA_W",
+                    "value": "PARA_SFIFO_DATA_W"
+                  },
+                  {
+                    "name": "PARA_SFIFO_PTR_RETIME",
+                    "value": "PARA_SFIFO_PTR_RETIME"
+                  }
+                ],
+                "children": []
+              },
+              {
+                "inst": "u_vlsit_sfifo_rd",
+                "module": "m_vlsit_sfifo_rd",
+                "file": "rtl/m_vlsit_sfifo_top.sv",
+                "line": 107,
+                "count": 1,
+                "count_expr": "",
+                "conditional": false,
+                "param_overrides": [
+                  {
+                    "name": "PARA_SFIFO_DEPTH",
+                    "value": "PARA_SFIFO_DEPTH"
+                  },
+                  {
+                    "name": "PARA_SFIFO_DATA_W",
+                    "value": "PARA_SFIFO_DATA_W"
+                  },
+                  {
+                    "name": "PARA_SFIFO_PTR_RETIME",
+                    "value": "PARA_SFIFO_PTR_RETIME"
+                  }
+                ],
+                "children": []
+              },
+              {
+                "inst": "u_vlsit_sfifo_mem",
+                "module": "m_vlsit_sfifo_mem",
+                "file": "rtl/m_vlsit_sfifo_top.sv",
+                "line": 130,
+                "count": 1,
+                "count_expr": "",
+                "conditional": false,
+                "param_overrides": [
+                  {
+                    "name": "PARA_SFIFO_DEPTH",
+                    "value": "PARA_SFIFO_DEPTH"
+                  },
+                  {
+                    "name": "PARA_SFIFO_DATA_W",
+                    "value": "PARA_SFIFO_DATA_W"
+                  },
+                  {
+                    "name": "PARA_SFIFO_MEM_USE_MACRO",
+                    "value": "PARA_SFIFO_MEM_USE_MACRO"
+                  }
+                ],
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "totals": {
+    "m_ahb2axi_ctrl": {
+      "total": 1,
+      "unknown": false
+    },
+    "m_ahb2axi_ahb_if": {
+      "total": 1,
+      "unknown": false
+    },
+    "m_ahb2axi_axi_if": {
+      "total": 1,
+      "unknown": false
+    },
+    "m_vlsit_sfifo_top": {
+      "total": 5,
+      "unknown": false
+    },
+    "m_vlsit_sfifo_wr": {
+      "total": 5,
+      "unknown": false
+    },
+    "m_vlsit_sfifo_rd": {
+      "total": 5,
+      "unknown": false
+    },
+    "m_vlsit_sfifo_mem": {
+      "total": 5,
+      "unknown": false
+    }
+  },
+  "modules": {
+    "m_ahb2axi_ahb_if": {
+      "name": "m_ahb2axi_ahb_if",
+      "file": "rtl/m_ahb2axi_ahb_if.sv",
+      "line": 12,
+      "params": [],
+      "ports": [
+        {
+          "name": "i_clk_core",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_rst_n_core",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_ahb_hsel",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_ahb_hready",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_ahb_haddr",
+          "dir": "input",
+          "width": "[31:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_ahb_htrans",
+          "dir": "input",
+          "width": "[1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_ahb_hwrite",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_ahb_hsize",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_ahb_hburst",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_ahb_hprot",
+          "dir": "input",
+          "width": "[6:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_ahb_hnonsec",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_ahb_hmastlock",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_ahb_hwdata",
+          "dir": "input",
+          "width": "[31:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_ahb_hwstrb",
+          "dir": "input",
+          "width": "[3:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_ahb_hreadyout",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_ahb_hresp",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_ahb_hrdata",
+          "dir": "output",
+          "width": "[31:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_req_valid",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_ready",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_req_addr",
+          "dir": "output",
+          "width": "[31:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_req_trans",
+          "dir": "output",
+          "width": "[1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_req_wr",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_req_size",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_req_burst",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_req_prot",
+          "dir": "output",
+          "width": "[6:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_req_nonsec",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_req_lock",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_data_valid",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_data_ready",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_data",
+          "dir": "output",
+          "width": "[31:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_strb",
+          "dir": "output",
+          "width": "[3:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_rsp_valid",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_rsp_ready",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_rsp_err",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_rsp_data",
+          "dir": "input",
+          "width": "[31:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        }
+      ],
+      "instances": [],
+      "lines": 128,
+      "child_modules": []
+    },
+    "m_ahb2axi_axi_if": {
+      "name": "m_ahb2axi_axi_if",
+      "file": "rtl/m_ahb2axi_axi_if.sv",
+      "line": 12,
+      "params": [],
+      "ports": [
+        {
+          "name": "i_rst_n_core",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_awid",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_awaddr",
+          "dir": "output",
+          "width": "[31:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_awlen",
+          "dir": "output",
+          "width": "[7:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_awsize",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_awburst",
+          "dir": "output",
+          "width": "[1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_awlock",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_awcache",
+          "dir": "output",
+          "width": "[3:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_awprot",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_awvalid",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_axi_awready",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_wdata",
+          "dir": "output",
+          "width": "[31:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_wstrb",
+          "dir": "output",
+          "width": "[3:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_wlast",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_wvalid",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_axi_wready",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_axi_bid",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_axi_bresp",
+          "dir": "input",
+          "width": "[1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_axi_bvalid",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_bready",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_arid",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_araddr",
+          "dir": "output",
+          "width": "[31:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_arlen",
+          "dir": "output",
+          "width": "[7:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_arsize",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_arburst",
+          "dir": "output",
+          "width": "[1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_arlock",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_arcache",
+          "dir": "output",
+          "width": "[3:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_arprot",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_arvalid",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_axi_arready",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_axi_rid",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_axi_rdata",
+          "dir": "input",
+          "width": "[31:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_axi_rresp",
+          "dir": "input",
+          "width": "[1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_axi_rlast",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_axi_rvalid",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_axi_rready",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_aw_valid",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_req_aw_ready",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_aw_id",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_aw_addr",
+          "dir": "input",
+          "width": "[31:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_aw_len",
+          "dir": "input",
+          "width": "[7:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_aw_size",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_aw_burst",
+          "dir": "input",
+          "width": "[1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_aw_cache",
+          "dir": "input",
+          "width": "[3:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_aw_prot",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_w_valid",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_req_w_ready",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_w_data",
+          "dir": "input",
+          "width": "[31:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_w_strb",
+          "dir": "input",
+          "width": "[3:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_w_last",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_resp_b_valid",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_resp_b_ready",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_resp_b_id",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_resp_b_sts",
+          "dir": "output",
+          "width": "[1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_ar_valid",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_req_ar_ready",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_ar_id",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_ar_addr",
+          "dir": "input",
+          "width": "[31:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_ar_len",
+          "dir": "input",
+          "width": "[7:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_ar_size",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_ar_burst",
+          "dir": "input",
+          "width": "[1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_ar_cache",
+          "dir": "input",
+          "width": "[3:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_req_ar_prot",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_resp_r_valid",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "i_resp_r_ready",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_resp_r_id",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_resp_r_data",
+          "dir": "output",
+          "width": "[31:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_resp_r_sts",
+          "dir": "output",
+          "width": "[1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        },
+        {
+          "name": "o_resp_r_last",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 12
+        }
+      ],
+      "instances": [],
+      "lines": 137,
+      "child_modules": []
+    },
+    "m_ahb2axi_ctrl": {
+      "name": "m_ahb2axi_ctrl",
+      "file": "rtl/m_ahb2axi_ctrl.sv",
+      "line": 13,
+      "params": [
+        {
+          "name": "PARA_RD_ID_COUNT",
+          "default": "32'd1",
+          "kind": "parameter"
+        },
+        {
+          "name": "PARA_WR_ID_COUNT",
+          "default": "32'd1",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_CMD_DEPTH",
+          "default": "32'd2",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_DATA_DEPTH",
+          "default": "32'd16",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_RSP_DEPTH",
+          "default": "32'd2",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_CMD_W",
+          "default": "32'd50",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_DATA_W",
+          "default": "32'd36",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_RD_RSP_W",
+          "default": "32'd34",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_WR_RSP_W",
+          "default": "32'd2",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_BURST_4",
+          "default": "32'd4",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_BURST_8",
+          "default": "32'd8",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_BURST_16",
+          "default": "32'd16",
+          "kind": "parameter"
+        }
+      ],
+      "ports": [
+        {
+          "name": "i_clk_core",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_rst_n_core",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_ahb_hsel",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_ahb_hready",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_ahb_haddr",
+          "dir": "input",
+          "width": "[31:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_ahb_htrans",
+          "dir": "input",
+          "width": "[1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_ahb_hwrite",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_ahb_hsize",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_ahb_hburst",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_ahb_hprot",
+          "dir": "input",
+          "width": "[6:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_ahb_hnonsec",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_ahb_hmastlock",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_ahb_hwdata",
+          "dir": "input",
+          "width": "[31:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_ahb_hwstrb",
+          "dir": "input",
+          "width": "[3:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_ahb_hreadyout",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_ahb_hresp",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_ahb_hrdata",
+          "dir": "output",
+          "width": "[31:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_awid",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_awaddr",
+          "dir": "output",
+          "width": "[31:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_awlen",
+          "dir": "output",
+          "width": "[7:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_awsize",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_awburst",
+          "dir": "output",
+          "width": "[1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_awlock",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_awcache",
+          "dir": "output",
+          "width": "[3:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_awprot",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_awvalid",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_axi_awready",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_wdata",
+          "dir": "output",
+          "width": "[31:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_wstrb",
+          "dir": "output",
+          "width": "[3:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_wlast",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_wvalid",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_axi_wready",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_axi_bid",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_axi_bresp",
+          "dir": "input",
+          "width": "[1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_axi_bvalid",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_bready",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_arid",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_araddr",
+          "dir": "output",
+          "width": "[31:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_arlen",
+          "dir": "output",
+          "width": "[7:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_arsize",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_arburst",
+          "dir": "output",
+          "width": "[1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_arlock",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_arcache",
+          "dir": "output",
+          "width": "[3:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_arprot",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_arvalid",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_axi_arready",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_axi_rid",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_axi_rdata",
+          "dir": "input",
+          "width": "[31:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_axi_rresp",
+          "dir": "input",
+          "width": "[1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_axi_rlast",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "i_axi_rvalid",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 32
+        },
+        {
+          "name": "o_axi_rready",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 32
+        }
+      ],
+      "instances": [
+        {
+          "inst": "u_ahb2axi_ahb_if",
+          "module": "m_ahb2axi_ahb_if",
+          "file": "rtl/m_ahb2axi_ctrl.sv",
+          "line": 952,
+          "param_overrides": [],
+          "array": "",
+          "generate": [],
+          "connections": [
+            {
+              "port": "i_clk_core",
+              "expr": "i_clk_core"
+            },
+            {
+              "port": "i_rst_n_core",
+              "expr": "i_rst_n_core"
+            },
+            {
+              "port": "i_ahb_hsel",
+              "expr": "i_ahb_hsel"
+            },
+            {
+              "port": "i_ahb_hready",
+              "expr": "i_ahb_hready"
+            },
+            {
+              "port": "i_ahb_haddr",
+              "expr": "i_ahb_haddr"
+            },
+            {
+              "port": "i_ahb_htrans",
+              "expr": "i_ahb_htrans"
+            },
+            {
+              "port": "i_ahb_hwrite",
+              "expr": "i_ahb_hwrite"
+            },
+            {
+              "port": "i_ahb_hsize",
+              "expr": "i_ahb_hsize"
+            },
+            {
+              "port": "i_ahb_hburst",
+              "expr": "i_ahb_hburst"
+            },
+            {
+              "port": "i_ahb_hprot",
+              "expr": "i_ahb_hprot"
+            },
+            {
+              "port": "i_ahb_hnonsec",
+              "expr": "i_ahb_hnonsec"
+            },
+            {
+              "port": "i_ahb_hmastlock",
+              "expr": "i_ahb_hmastlock"
+            },
+            {
+              "port": "i_ahb_hwdata",
+              "expr": "i_ahb_hwdata"
+            },
+            {
+              "port": "i_ahb_hwstrb",
+              "expr": "i_ahb_hwstrb"
+            },
+            {
+              "port": "o_ahb_hreadyout",
+              "expr": "o_ahb_hreadyout"
+            },
+            {
+              "port": "o_ahb_hresp",
+              "expr": "o_ahb_hresp"
+            },
+            {
+              "port": "o_ahb_hrdata",
+              "expr": "o_ahb_hrdata"
+            },
+            {
+              "port": "o_req_valid",
+              "expr": "w_req_valid"
+            },
+            {
+              "port": "i_req_ready",
+              "expr": "w_req_ready"
+            },
+            {
+              "port": "o_req_addr",
+              "expr": "w_req_addr"
+            },
+            {
+              "port": "o_req_trans",
+              "expr": "w_req_trans"
+            },
+            {
+              "port": "o_req_wr",
+              "expr": "w_req_wr"
+            },
+            {
+              "port": "o_req_size",
+              "expr": "w_req_size"
+            },
+            {
+              "port": "o_req_burst",
+              "expr": "w_req_burst"
+            },
+            {
+              "port": "o_req_prot",
+              "expr": "w_req_prot"
+            },
+            {
+              "port": "o_req_nonsec",
+              "expr": "w_req_nonsec"
+            },
+            {
+              "port": "o_req_lock",
+              "expr": "w_req_lock"
+            },
+            {
+              "port": "o_data_valid",
+              "expr": "w_data_valid"
+            },
+            {
+              "port": "i_data_ready",
+              "expr": "w_data_ready"
+            },
+            {
+              "port": "o_data",
+              "expr": "w_data"
+            },
+            {
+              "port": "o_strb",
+              "expr": "w_strb"
+            },
+            {
+              "port": "i_rsp_valid",
+              "expr": "w_ahb_rsp_valid"
+            },
+            {
+              "port": "o_rsp_ready",
+              "expr": "w_ahb_rsp_ready"
+            },
+            {
+              "port": "i_rsp_err",
+              "expr": "w_ahb_rsp_err"
+            },
+            {
+              "port": "i_rsp_data",
+              "expr": "w_ahb_rsp_data"
+            }
+          ]
+        },
+        {
+          "inst": "u_ahb2axi_axi_if",
+          "module": "m_ahb2axi_axi_if",
+          "file": "rtl/m_ahb2axi_ctrl.sv",
+          "line": 990,
+          "param_overrides": [],
+          "array": "",
+          "generate": [],
+          "connections": [
+            {
+              "port": "i_rst_n_core",
+              "expr": "i_rst_n_core"
+            },
+            {
+              "port": "o_axi_awid",
+              "expr": "o_axi_awid"
+            },
+            {
+              "port": "o_axi_awaddr",
+              "expr": "o_axi_awaddr"
+            },
+            {
+              "port": "o_axi_awlen",
+              "expr": "o_axi_awlen"
+            },
+            {
+              "port": "o_axi_awsize",
+              "expr": "o_axi_awsize"
+            },
+            {
+              "port": "o_axi_awburst",
+              "expr": "o_axi_awburst"
+            },
+            {
+              "port": "o_axi_awlock",
+              "expr": "o_axi_awlock"
+            },
+            {
+              "port": "o_axi_awcache",
+              "expr": "o_axi_awcache"
+            },
+            {
+              "port": "o_axi_awprot",
+              "expr": "o_axi_awprot"
+            },
+            {
+              "port": "o_axi_awvalid",
+              "expr": "o_axi_awvalid"
+            },
+            {
+              "port": "i_axi_awready",
+              "expr": "i_axi_awready"
+            },
+            {
+              "port": "o_axi_wdata",
+              "expr": "o_axi_wdata"
+            },
+            {
+              "port": "o_axi_wstrb",
+              "expr": "o_axi_wstrb"
+            },
+            {
+              "port": "o_axi_wlast",
+              "expr": "o_axi_wlast"
+            },
+            {
+              "port": "o_axi_wvalid",
+              "expr": "o_axi_wvalid"
+            },
+            {
+              "port": "i_axi_wready",
+              "expr": "i_axi_wready"
+            },
+            {
+              "port": "i_axi_bid",
+              "expr": "i_axi_bid"
+            },
+            {
+              "port": "i_axi_bresp",
+              "expr": "i_axi_bresp"
+            },
+            {
+              "port": "i_axi_bvalid",
+              "expr": "i_axi_bvalid"
+            },
+            {
+              "port": "o_axi_bready",
+              "expr": "o_axi_bready"
+            },
+            {
+              "port": "o_axi_arid",
+              "expr": "o_axi_arid"
+            },
+            {
+              "port": "o_axi_araddr",
+              "expr": "o_axi_araddr"
+            },
+            {
+              "port": "o_axi_arlen",
+              "expr": "o_axi_arlen"
+            },
+            {
+              "port": "o_axi_arsize",
+              "expr": "o_axi_arsize"
+            },
+            {
+              "port": "o_axi_arburst",
+              "expr": "o_axi_arburst"
+            },
+            {
+              "port": "o_axi_arlock",
+              "expr": "o_axi_arlock"
+            },
+            {
+              "port": "o_axi_arcache",
+              "expr": "o_axi_arcache"
+            },
+            {
+              "port": "o_axi_arprot",
+              "expr": "o_axi_arprot"
+            },
+            {
+              "port": "o_axi_arvalid",
+              "expr": "o_axi_arvalid"
+            },
+            {
+              "port": "i_axi_arready",
+              "expr": "i_axi_arready"
+            },
+            {
+              "port": "i_axi_rid",
+              "expr": "i_axi_rid"
+            },
+            {
+              "port": "i_axi_rdata",
+              "expr": "i_axi_rdata"
+            },
+            {
+              "port": "i_axi_rresp",
+              "expr": "i_axi_rresp"
+            },
+            {
+              "port": "i_axi_rlast",
+              "expr": "i_axi_rlast"
+            },
+            {
+              "port": "i_axi_rvalid",
+              "expr": "i_axi_rvalid"
+            },
+            {
+              "port": "o_axi_rready",
+              "expr": "o_axi_rready"
+            },
+            {
+              "port": "i_req_aw_valid",
+              "expr": "w_axi_aw_valid"
+            },
+            {
+              "port": "o_req_aw_ready",
+              "expr": "w_axi_aw_ready"
+            },
+            {
+              "port": "i_req_aw_id",
+              "expr": "w_axi_aw_id"
+            },
+            {
+              "port": "i_req_aw_addr",
+              "expr": "w_axi_aw_addr"
+            },
+            {
+              "port": "i_req_aw_len",
+              "expr": "w_axi_aw_len"
+            },
+            {
+              "port": "i_req_aw_size",
+              "expr": "w_axi_aw_size"
+            },
+            {
+              "port": "i_req_aw_burst",
+              "expr": "w_axi_aw_burst"
+            },
+            {
+              "port": "i_req_aw_cache",
+              "expr": "w_axi_aw_cache"
+            },
+            {
+              "port": "i_req_aw_prot",
+              "expr": "w_axi_aw_prot"
+            },
+            {
+              "port": "i_req_w_valid",
+              "expr": "w_axi_w_valid"
+            },
+            {
+              "port": "o_req_w_ready",
+              "expr": "w_axi_w_ready"
+            },
+            {
+              "port": "i_req_w_data",
+              "expr": "w_axi_w_data"
+            },
+            {
+              "port": "i_req_w_strb",
+              "expr": "w_axi_w_strb"
+            },
+            {
+              "port": "i_req_w_last",
+              "expr": "w_axi_w_last"
+            },
+            {
+              "port": "o_resp_b_valid",
+              "expr": "w_axi_b_valid"
+            },
+            {
+              "port": "i_resp_b_ready",
+              "expr": "w_axi_b_ready"
+            },
+            {
+              "port": "o_resp_b_id",
+              "expr": "w_axi_b_id"
+            },
+            {
+              "port": "o_resp_b_sts",
+              "expr": "w_axi_b_sts"
+            },
+            {
+              "port": "i_req_ar_valid",
+              "expr": "w_axi_ar_valid"
+            },
+            {
+              "port": "o_req_ar_ready",
+              "expr": "w_axi_ar_ready"
+            },
+            {
+              "port": "i_req_ar_id",
+              "expr": "w_axi_ar_id"
+            },
+            {
+              "port": "i_req_ar_addr",
+              "expr": "w_axi_ar_addr"
+            },
+            {
+              "port": "i_req_ar_len",
+              "expr": "w_axi_ar_len"
+            },
+            {
+              "port": "i_req_ar_size",
+              "expr": "w_axi_ar_size"
+            },
+            {
+              "port": "i_req_ar_burst",
+              "expr": "w_axi_ar_burst"
+            },
+            {
+              "port": "i_req_ar_cache",
+              "expr": "w_axi_ar_cache"
+            },
+            {
+              "port": "i_req_ar_prot",
+              "expr": "w_axi_ar_prot"
+            },
+            {
+              "port": "o_resp_r_valid",
+              "expr": "w_axi_r_valid"
+            },
+            {
+              "port": "i_resp_r_ready",
+              "expr": "w_axi_r_ready"
+            },
+            {
+              "port": "o_resp_r_id",
+              "expr": "w_axi_r_id"
+            },
+            {
+              "port": "o_resp_r_data",
+              "expr": "w_axi_r_data"
+            },
+            {
+              "port": "o_resp_r_sts",
+              "expr": "w_axi_r_sts"
+            },
+            {
+              "port": "o_resp_r_last",
+              "expr": "w_axi_r_last"
+            }
+          ]
+        },
+        {
+          "inst": "u_vlsit_sfifo_top_0",
+          "module": "m_vlsit_sfifo_top",
+          "file": "rtl/m_ahb2axi_ctrl.sv",
+          "line": 1063,
+          "param_overrides": [
+            {
+              "name": "PARA_SFIFO_DEPTH",
+              "value": "LPARA_CMD_DEPTH"
+            },
+            {
+              "name": "PARA_SFIFO_DATA_W",
+              "value": "LPARA_CMD_W"
+            }
+          ],
+          "array": "",
+          "generate": [],
+          "connections": [
+            {
+              "port": "i_clk_wr",
+              "expr": "i_clk_core"
+            },
+            {
+              "port": "i_rst_n_wr",
+              "expr": "i_rst_n_core"
+            },
+            {
+              "port": "i_wr_en",
+              "expr": "w_wr_cmd_wr_en"
+            },
+            {
+              "port": "i_wr_data",
+              "expr": "w_cmd_wr_data"
+            },
+            {
+              "port": "i_full_thr",
+              "expr": "'0"
+            },
+            {
+              "port": "o_full",
+              "expr": "w_wr_cmd_full"
+            },
+            {
+              "port": "o_full_thr",
+              "expr": ""
+            },
+            {
+              "port": "o_overflow",
+              "expr": ""
+            },
+            {
+              "port": "i_rst_n_sw",
+              "expr": "1'b1"
+            },
+            {
+              "port": "o_sw_rst_busy",
+              "expr": ""
+            },
+            {
+              "port": "i_clk_rd",
+              "expr": "i_clk_core"
+            },
+            {
+              "port": "i_rst_n_rd",
+              "expr": "i_rst_n_core"
+            },
+            {
+              "port": "i_rd_en",
+              "expr": "w_wr_cmd_rd_en"
+            },
+            {
+              "port": "i_empty_thr",
+              "expr": "'0"
+            },
+            {
+              "port": "o_rd_data",
+              "expr": "w_wr_cmd_rd_data"
+            },
+            {
+              "port": "o_empty",
+              "expr": "w_wr_cmd_empty"
+            },
+            {
+              "port": "o_empty_thr",
+              "expr": ""
+            },
+            {
+              "port": "o_underflow",
+              "expr": ""
+            }
+          ]
+        },
+        {
+          "inst": "u_vlsit_sfifo_top_1",
+          "module": "m_vlsit_sfifo_top",
+          "file": "rtl/m_ahb2axi_ctrl.sv",
+          "line": 1087,
+          "param_overrides": [
+            {
+              "name": "PARA_SFIFO_DEPTH",
+              "value": "LPARA_DATA_DEPTH"
+            },
+            {
+              "name": "PARA_SFIFO_DATA_W",
+              "value": "LPARA_DATA_W"
+            }
+          ],
+          "array": "",
+          "generate": [],
+          "connections": [
+            {
+              "port": "i_clk_wr",
+              "expr": "i_clk_core"
+            },
+            {
+              "port": "i_rst_n_wr",
+              "expr": "i_rst_n_core"
+            },
+            {
+              "port": "i_wr_en",
+              "expr": "w_wr_data_wr_en"
+            },
+            {
+              "port": "i_wr_data",
+              "expr": "w_wr_data_wr_data"
+            },
+            {
+              "port": "i_full_thr",
+              "expr": "'0"
+            },
+            {
+              "port": "o_full",
+              "expr": "w_wr_data_full"
+            },
+            {
+              "port": "o_full_thr",
+              "expr": ""
+            },
+            {
+              "port": "o_overflow",
+              "expr": ""
+            },
+            {
+              "port": "i_rst_n_sw",
+              "expr": "1'b1"
+            },
+            {
+              "port": "o_sw_rst_busy",
+              "expr": ""
+            },
+            {
+              "port": "i_clk_rd",
+              "expr": "i_clk_core"
+            },
+            {
+              "port": "i_rst_n_rd",
+              "expr": "i_rst_n_core"
+            },
+            {
+              "port": "i_rd_en",
+              "expr": "w_wr_data_rd_en"
+            },
+            {
+              "port": "i_empty_thr",
+              "expr": "'0"
+            },
+            {
+              "port": "o_rd_data",
+              "expr": "w_wr_data_rd_data"
+            },
+            {
+              "port": "o_empty",
+              "expr": "w_wr_data_empty"
+            },
+            {
+              "port": "o_empty_thr",
+              "expr": ""
+            },
+            {
+              "port": "o_underflow",
+              "expr": ""
+            }
+          ]
+        },
+        {
+          "inst": "u_vlsit_sfifo_top_2",
+          "module": "m_vlsit_sfifo_top",
+          "file": "rtl/m_ahb2axi_ctrl.sv",
+          "line": 1111,
+          "param_overrides": [
+            {
+              "name": "PARA_SFIFO_DEPTH",
+              "value": "LPARA_CMD_DEPTH"
+            },
+            {
+              "name": "PARA_SFIFO_DATA_W",
+              "value": "LPARA_CMD_W"
+            }
+          ],
+          "array": "",
+          "generate": [],
+          "connections": [
+            {
+              "port": "i_clk_wr",
+              "expr": "i_clk_core"
+            },
+            {
+              "port": "i_rst_n_wr",
+              "expr": "i_rst_n_core"
+            },
+            {
+              "port": "i_wr_en",
+              "expr": "w_rd_cmd_wr_en"
+            },
+            {
+              "port": "i_wr_data",
+              "expr": "w_cmd_wr_data"
+            },
+            {
+              "port": "i_full_thr",
+              "expr": "'0"
+            },
+            {
+              "port": "o_full",
+              "expr": "w_rd_cmd_full"
+            },
+            {
+              "port": "o_full_thr",
+              "expr": ""
+            },
+            {
+              "port": "o_overflow",
+              "expr": ""
+            },
+            {
+              "port": "i_rst_n_sw",
+              "expr": "1'b1"
+            },
+            {
+              "port": "o_sw_rst_busy",
+              "expr": ""
+            },
+            {
+              "port": "i_clk_rd",
+              "expr": "i_clk_core"
+            },
+            {
+              "port": "i_rst_n_rd",
+              "expr": "i_rst_n_core"
+            },
+            {
+              "port": "i_rd_en",
+              "expr": "w_rd_cmd_rd_en"
+            },
+            {
+              "port": "i_empty_thr",
+              "expr": "'0"
+            },
+            {
+              "port": "o_rd_data",
+              "expr": "w_rd_cmd_rd_data"
+            },
+            {
+              "port": "o_empty",
+              "expr": "w_rd_cmd_empty"
+            },
+            {
+              "port": "o_empty_thr",
+              "expr": ""
+            },
+            {
+              "port": "o_underflow",
+              "expr": ""
+            }
+          ]
+        },
+        {
+          "inst": "u_vlsit_sfifo_top_3",
+          "module": "m_vlsit_sfifo_top",
+          "file": "rtl/m_ahb2axi_ctrl.sv",
+          "line": 1135,
+          "param_overrides": [
+            {
+              "name": "PARA_SFIFO_DEPTH",
+              "value": "LPARA_RSP_DEPTH"
+            },
+            {
+              "name": "PARA_SFIFO_DATA_W",
+              "value": "LPARA_RD_RSP_W"
+            }
+          ],
+          "array": "",
+          "generate": [],
+          "connections": [
+            {
+              "port": "i_clk_wr",
+              "expr": "i_clk_core"
+            },
+            {
+              "port": "i_rst_n_wr",
+              "expr": "i_rst_n_core"
+            },
+            {
+              "port": "i_wr_en",
+              "expr": "w_rd_rsp_wr_en"
+            },
+            {
+              "port": "i_wr_data",
+              "expr": "w_rd_rsp_wr_data"
+            },
+            {
+              "port": "i_full_thr",
+              "expr": "'0"
+            },
+            {
+              "port": "o_full",
+              "expr": "w_rd_rsp_full"
+            },
+            {
+              "port": "o_full_thr",
+              "expr": ""
+            },
+            {
+              "port": "o_overflow",
+              "expr": ""
+            },
+            {
+              "port": "i_rst_n_sw",
+              "expr": "1'b1"
+            },
+            {
+              "port": "o_sw_rst_busy",
+              "expr": ""
+            },
+            {
+              "port": "i_clk_rd",
+              "expr": "i_clk_core"
+            },
+            {
+              "port": "i_rst_n_rd",
+              "expr": "i_rst_n_core"
+            },
+            {
+              "port": "i_rd_en",
+              "expr": "w_rd_rsp_rd_en"
+            },
+            {
+              "port": "i_empty_thr",
+              "expr": "'0"
+            },
+            {
+              "port": "o_rd_data",
+              "expr": "w_rd_rsp_rd_data"
+            },
+            {
+              "port": "o_empty",
+              "expr": "w_rd_rsp_empty"
+            },
+            {
+              "port": "o_empty_thr",
+              "expr": ""
+            },
+            {
+              "port": "o_underflow",
+              "expr": ""
+            }
+          ]
+        },
+        {
+          "inst": "u_vlsit_sfifo_top_4",
+          "module": "m_vlsit_sfifo_top",
+          "file": "rtl/m_ahb2axi_ctrl.sv",
+          "line": 1159,
+          "param_overrides": [
+            {
+              "name": "PARA_SFIFO_DEPTH",
+              "value": "LPARA_RSP_DEPTH"
+            },
+            {
+              "name": "PARA_SFIFO_DATA_W",
+              "value": "LPARA_WR_RSP_W"
+            }
+          ],
+          "array": "",
+          "generate": [],
+          "connections": [
+            {
+              "port": "i_clk_wr",
+              "expr": "i_clk_core"
+            },
+            {
+              "port": "i_rst_n_wr",
+              "expr": "i_rst_n_core"
+            },
+            {
+              "port": "i_wr_en",
+              "expr": "w_wr_rsp_wr_en"
+            },
+            {
+              "port": "i_wr_data",
+              "expr": "w_wr_rsp_wr_data"
+            },
+            {
+              "port": "i_full_thr",
+              "expr": "'0"
+            },
+            {
+              "port": "o_full",
+              "expr": "w_wr_rsp_full"
+            },
+            {
+              "port": "o_full_thr",
+              "expr": ""
+            },
+            {
+              "port": "o_overflow",
+              "expr": ""
+            },
+            {
+              "port": "i_rst_n_sw",
+              "expr": "1'b1"
+            },
+            {
+              "port": "o_sw_rst_busy",
+              "expr": ""
+            },
+            {
+              "port": "i_clk_rd",
+              "expr": "i_clk_core"
+            },
+            {
+              "port": "i_rst_n_rd",
+              "expr": "i_rst_n_core"
+            },
+            {
+              "port": "i_rd_en",
+              "expr": "w_wr_rsp_rd_en"
+            },
+            {
+              "port": "i_empty_thr",
+              "expr": "'0"
+            },
+            {
+              "port": "o_rd_data",
+              "expr": "w_wr_rsp_rd_data"
+            },
+            {
+              "port": "o_empty",
+              "expr": "w_wr_rsp_empty"
+            },
+            {
+              "port": "o_empty_thr",
+              "expr": ""
+            },
+            {
+              "port": "o_underflow",
+              "expr": ""
+            }
+          ]
+        }
+      ],
+      "lines": 1171,
+      "child_modules": [
+        "m_ahb2axi_ahb_if",
+        "m_ahb2axi_axi_if",
+        "m_vlsit_sfifo_top"
+      ]
+    },
+    "m_ahb2axi_top": {
+      "name": "m_ahb2axi_top",
+      "file": "rtl/m_ahb2axi_top.sv",
+      "line": 12,
+      "params": [
+        {
+          "name": "PARA_RD_ID_COUNT",
+          "default": "32'd1",
+          "kind": "parameter"
+        },
+        {
+          "name": "PARA_WR_ID_COUNT",
+          "default": "32'd1",
+          "kind": "parameter"
+        }
+      ],
+      "ports": [
+        {
+          "name": "i_clk_core",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_rst_n_core",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_ahb_hsel",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_ahb_hready",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_ahb_haddr",
+          "dir": "input",
+          "width": "[31:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_ahb_htrans",
+          "dir": "input",
+          "width": "[1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_ahb_hwrite",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_ahb_hsize",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_ahb_hburst",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_ahb_hprot",
+          "dir": "input",
+          "width": "[6:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_ahb_hnonsec",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_ahb_hmastlock",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_ahb_hwdata",
+          "dir": "input",
+          "width": "[31:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_ahb_hwstrb",
+          "dir": "input",
+          "width": "[3:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_ahb_hreadyout",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_ahb_hresp",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_ahb_hrdata",
+          "dir": "output",
+          "width": "[31:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_awid",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_awaddr",
+          "dir": "output",
+          "width": "[31:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_awlen",
+          "dir": "output",
+          "width": "[7:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_awsize",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_awburst",
+          "dir": "output",
+          "width": "[1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_awlock",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_awcache",
+          "dir": "output",
+          "width": "[3:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_awprot",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_awvalid",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_axi_awready",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_wdata",
+          "dir": "output",
+          "width": "[31:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_wstrb",
+          "dir": "output",
+          "width": "[3:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_wlast",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_wvalid",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_axi_wready",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_axi_bid",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_axi_bresp",
+          "dir": "input",
+          "width": "[1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_axi_bvalid",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_bready",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_arid",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_araddr",
+          "dir": "output",
+          "width": "[31:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_arlen",
+          "dir": "output",
+          "width": "[7:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_arsize",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_arburst",
+          "dir": "output",
+          "width": "[1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_arlock",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_arcache",
+          "dir": "output",
+          "width": "[3:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_arprot",
+          "dir": "output",
+          "width": "[2:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_arvalid",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_axi_arready",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_axi_rid",
+          "dir": "input",
+          "width": "[2:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_axi_rdata",
+          "dir": "input",
+          "width": "[31:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_axi_rresp",
+          "dir": "input",
+          "width": "[1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_axi_rlast",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "i_axi_rvalid",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 21
+        },
+        {
+          "name": "o_axi_rready",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 21
+        }
+      ],
+      "instances": [
+        {
+          "inst": "u_ahb2axi_ctrl",
+          "module": "m_ahb2axi_ctrl",
+          "file": "rtl/m_ahb2axi_top.sv",
+          "line": 90,
+          "param_overrides": [
+            {
+              "name": "PARA_RD_ID_COUNT",
+              "value": "PARA_RD_ID_COUNT"
+            },
+            {
+              "name": "PARA_WR_ID_COUNT",
+              "value": "PARA_WR_ID_COUNT"
+            }
+          ],
+          "array": "",
+          "generate": [],
+          "connections": [
+            {
+              "port": "i_clk_core",
+              "expr": "i_clk_core"
+            },
+            {
+              "port": "i_rst_n_core",
+              "expr": "i_rst_n_core"
+            },
+            {
+              "port": "i_ahb_hsel",
+              "expr": "i_ahb_hsel"
+            },
+            {
+              "port": "i_ahb_hready",
+              "expr": "i_ahb_hready"
+            },
+            {
+              "port": "i_ahb_haddr",
+              "expr": "i_ahb_haddr"
+            },
+            {
+              "port": "i_ahb_htrans",
+              "expr": "i_ahb_htrans"
+            },
+            {
+              "port": "i_ahb_hwrite",
+              "expr": "i_ahb_hwrite"
+            },
+            {
+              "port": "i_ahb_hsize",
+              "expr": "i_ahb_hsize"
+            },
+            {
+              "port": "i_ahb_hburst",
+              "expr": "i_ahb_hburst"
+            },
+            {
+              "port": "i_ahb_hprot",
+              "expr": "i_ahb_hprot"
+            },
+            {
+              "port": "i_ahb_hnonsec",
+              "expr": "i_ahb_hnonsec"
+            },
+            {
+              "port": "i_ahb_hmastlock",
+              "expr": "i_ahb_hmastlock"
+            },
+            {
+              "port": "i_ahb_hwdata",
+              "expr": "i_ahb_hwdata"
+            },
+            {
+              "port": "i_ahb_hwstrb",
+              "expr": "i_ahb_hwstrb"
+            },
+            {
+              "port": "o_ahb_hreadyout",
+              "expr": "o_ahb_hreadyout"
+            },
+            {
+              "port": "o_ahb_hresp",
+              "expr": "o_ahb_hresp"
+            },
+            {
+              "port": "o_ahb_hrdata",
+              "expr": "o_ahb_hrdata"
+            },
+            {
+              "port": "o_axi_awid",
+              "expr": "o_axi_awid"
+            },
+            {
+              "port": "o_axi_awaddr",
+              "expr": "o_axi_awaddr"
+            },
+            {
+              "port": "o_axi_awlen",
+              "expr": "o_axi_awlen"
+            },
+            {
+              "port": "o_axi_awsize",
+              "expr": "o_axi_awsize"
+            },
+            {
+              "port": "o_axi_awburst",
+              "expr": "o_axi_awburst"
+            },
+            {
+              "port": "o_axi_awlock",
+              "expr": "o_axi_awlock"
+            },
+            {
+              "port": "o_axi_awcache",
+              "expr": "o_axi_awcache"
+            },
+            {
+              "port": "o_axi_awprot",
+              "expr": "o_axi_awprot"
+            },
+            {
+              "port": "o_axi_awvalid",
+              "expr": "o_axi_awvalid"
+            },
+            {
+              "port": "i_axi_awready",
+              "expr": "i_axi_awready"
+            },
+            {
+              "port": "o_axi_wdata",
+              "expr": "o_axi_wdata"
+            },
+            {
+              "port": "o_axi_wstrb",
+              "expr": "o_axi_wstrb"
+            },
+            {
+              "port": "o_axi_wlast",
+              "expr": "o_axi_wlast"
+            },
+            {
+              "port": "o_axi_wvalid",
+              "expr": "o_axi_wvalid"
+            },
+            {
+              "port": "i_axi_wready",
+              "expr": "i_axi_wready"
+            },
+            {
+              "port": "i_axi_bid",
+              "expr": "i_axi_bid"
+            },
+            {
+              "port": "i_axi_bresp",
+              "expr": "i_axi_bresp"
+            },
+            {
+              "port": "i_axi_bvalid",
+              "expr": "i_axi_bvalid"
+            },
+            {
+              "port": "o_axi_bready",
+              "expr": "o_axi_bready"
+            },
+            {
+              "port": "o_axi_arid",
+              "expr": "o_axi_arid"
+            },
+            {
+              "port": "o_axi_araddr",
+              "expr": "o_axi_araddr"
+            },
+            {
+              "port": "o_axi_arlen",
+              "expr": "o_axi_arlen"
+            },
+            {
+              "port": "o_axi_arsize",
+              "expr": "o_axi_arsize"
+            },
+            {
+              "port": "o_axi_arburst",
+              "expr": "o_axi_arburst"
+            },
+            {
+              "port": "o_axi_arlock",
+              "expr": "o_axi_arlock"
+            },
+            {
+              "port": "o_axi_arcache",
+              "expr": "o_axi_arcache"
+            },
+            {
+              "port": "o_axi_arprot",
+              "expr": "o_axi_arprot"
+            },
+            {
+              "port": "o_axi_arvalid",
+              "expr": "o_axi_arvalid"
+            },
+            {
+              "port": "i_axi_arready",
+              "expr": "i_axi_arready"
+            },
+            {
+              "port": "i_axi_rid",
+              "expr": "i_axi_rid"
+            },
+            {
+              "port": "i_axi_rdata",
+              "expr": "i_axi_rdata"
+            },
+            {
+              "port": "i_axi_rresp",
+              "expr": "i_axi_rresp"
+            },
+            {
+              "port": "i_axi_rlast",
+              "expr": "i_axi_rlast"
+            },
+            {
+              "port": "i_axi_rvalid",
+              "expr": "i_axi_rvalid"
+            },
+            {
+              "port": "o_axi_rready",
+              "expr": "o_axi_rready"
+            }
+          ]
+        }
+      ],
+      "lines": 137,
+      "child_modules": [
+        "m_ahb2axi_ctrl"
+      ]
+    },
+    "m_vlsit_sfifo_mem": {
+      "name": "m_vlsit_sfifo_mem",
+      "file": "rtl/m_vlsit_sfifo_mem.sv",
+      "line": 17,
+      "params": [
+        {
+          "name": "PARA_SFIFO_DEPTH",
+          "default": "8",
+          "kind": "parameter"
+        },
+        {
+          "name": "PARA_SFIFO_DATA_W",
+          "default": "32",
+          "kind": "parameter"
+        },
+        {
+          "name": "PARA_SFIFO_MEM_USE_MACRO",
+          "default": "0",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_ADDR_W",
+          "default": "$clog2(PARA_SFIFO_DEPTH)",
+          "kind": "parameter"
+        }
+      ],
+      "ports": [
+        {
+          "name": "i_clk_wr",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 31
+        },
+        {
+          "name": "i_wr_en",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 31
+        },
+        {
+          "name": "i_wr_addr",
+          "dir": "input",
+          "width": "[LPARA_ADDR_W-1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 31
+        },
+        {
+          "name": "i_wr_data",
+          "dir": "input",
+          "width": "[PARA_SFIFO_DATA_W-1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 31
+        },
+        {
+          "name": "i_clk_rd",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 31
+        },
+        {
+          "name": "i_rd_addr",
+          "dir": "input",
+          "width": "[LPARA_ADDR_W-1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 31
+        },
+        {
+          "name": "o_rd_data",
+          "dir": "output",
+          "width": "[PARA_SFIFO_DATA_W-1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 31
+        }
+      ],
+      "instances": [],
+      "lines": 74,
+      "child_modules": []
+    },
+    "m_vlsit_sfifo_rd": {
+      "name": "m_vlsit_sfifo_rd",
+      "file": "rtl/m_vlsit_sfifo_rd.sv",
+      "line": 21,
+      "params": [
+        {
+          "name": "PARA_SFIFO_DEPTH",
+          "default": "8",
+          "kind": "parameter"
+        },
+        {
+          "name": "PARA_SFIFO_DATA_W",
+          "default": "32",
+          "kind": "parameter"
+        },
+        {
+          "name": "PARA_SFIFO_PTR_RETIME",
+          "default": "0",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_ADDR_W",
+          "default": "$clog2(PARA_SFIFO_DEPTH)",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_PTR_W",
+          "default": "$clog2(2 * PARA_SFIFO_DEPTH)",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_OCC_W",
+          "default": "$clog2(PARA_SFIFO_DEPTH + 1)",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_PTR_MOD",
+          "default": "2 * PARA_SFIFO_DEPTH",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_ARITH_W",
+          "default": "32",
+          "kind": "parameter"
+        }
+      ],
+      "ports": [
+        {
+          "name": "i_clk_rd",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "i_rst_n_rd",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "i_rd_en",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "i_empty_thr",
+          "dir": "input",
+          "width": "[LPARA_OCC_W-1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_rd_data",
+          "dir": "output",
+          "width": "[PARA_SFIFO_DATA_W-1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_empty",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_empty_thr",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_underflow",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_rd_blk",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "i_req_wr",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_ack_rd",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "i_wr_ptr",
+          "dir": "input",
+          "width": "[LPARA_PTR_W-1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_rd_ptr",
+          "dir": "output",
+          "width": "[LPARA_PTR_W-1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_mem_rd_addr",
+          "dir": "output",
+          "width": "[LPARA_ADDR_W-1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "i_mem_rd_data",
+          "dir": "input",
+          "width": "[PARA_SFIFO_DATA_W-1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        }
+      ],
+      "instances": [],
+      "lines": 207,
+      "child_modules": []
+    },
+    "m_vlsit_sfifo_top": {
+      "name": "m_vlsit_sfifo_top",
+      "file": "rtl/m_vlsit_sfifo_top.sv",
+      "line": 18,
+      "params": [
+        {
+          "name": "PARA_SFIFO_DEPTH",
+          "default": "8",
+          "kind": "parameter"
+        },
+        {
+          "name": "PARA_SFIFO_DATA_W",
+          "default": "32",
+          "kind": "parameter"
+        },
+        {
+          "name": "PARA_SFIFO_PTR_RETIME",
+          "default": "0",
+          "kind": "parameter"
+        },
+        {
+          "name": "PARA_SFIFO_MEM_USE_MACRO",
+          "default": "0",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_ADDR_W",
+          "default": "$clog2(PARA_SFIFO_DEPTH)",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_PTR_W",
+          "default": "$clog2(2 * PARA_SFIFO_DEPTH)",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_OCC_W",
+          "default": "$clog2(PARA_SFIFO_DEPTH + 1)",
+          "kind": "parameter"
+        }
+      ],
+      "ports": [
+        {
+          "name": "i_clk_wr",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "i_rst_n_wr",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "i_wr_en",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "i_wr_data",
+          "dir": "input",
+          "width": "[PARA_SFIFO_DATA_W-1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "i_full_thr",
+          "dir": "input",
+          "width": "[LPARA_OCC_W-1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_full",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_full_thr",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_overflow",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "i_rst_n_sw",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_sw_rst_busy",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "i_clk_rd",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "i_rst_n_rd",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "i_rd_en",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "i_empty_thr",
+          "dir": "input",
+          "width": "[LPARA_OCC_W-1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_rd_data",
+          "dir": "output",
+          "width": "[PARA_SFIFO_DATA_W-1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_empty",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_empty_thr",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_underflow",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        },
+        {
+          "name": "o_rd_blk",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 39
+        }
+      ],
+      "instances": [
+        {
+          "inst": "u_vlsit_sfifo_wr",
+          "module": "m_vlsit_sfifo_wr",
+          "file": "rtl/m_vlsit_sfifo_top.sv",
+          "line": 82,
+          "param_overrides": [
+            {
+              "name": "PARA_SFIFO_DEPTH",
+              "value": "PARA_SFIFO_DEPTH"
+            },
+            {
+              "name": "PARA_SFIFO_DATA_W",
+              "value": "PARA_SFIFO_DATA_W"
+            },
+            {
+              "name": "PARA_SFIFO_PTR_RETIME",
+              "value": "PARA_SFIFO_PTR_RETIME"
+            }
+          ],
+          "array": "",
+          "generate": [],
+          "connections": [
+            {
+              "port": "i_clk_wr",
+              "expr": "i_clk_wr"
+            },
+            {
+              "port": "i_rst_n_wr",
+              "expr": "i_rst_n_wr"
+            },
+            {
+              "port": "i_wr_en",
+              "expr": "i_wr_en"
+            },
+            {
+              "port": "i_wr_data",
+              "expr": "i_wr_data"
+            },
+            {
+              "port": "i_full_thr",
+              "expr": "i_full_thr"
+            },
+            {
+              "port": "i_rst_n_sw",
+              "expr": "i_rst_n_sw"
+            },
+            {
+              "port": "i_rd_ptr",
+              "expr": "w_rd_ptr"
+            },
+            {
+              "port": "i_ack_rd",
+              "expr": "w_ack_rd"
+            },
+            {
+              "port": "o_full",
+              "expr": "o_full"
+            },
+            {
+              "port": "o_full_thr",
+              "expr": "o_full_thr"
+            },
+            {
+              "port": "o_overflow",
+              "expr": "o_overflow"
+            },
+            {
+              "port": "o_sw_rst_busy",
+              "expr": "o_sw_rst_busy"
+            },
+            {
+              "port": "o_wr_ptr",
+              "expr": "w_wr_ptr"
+            },
+            {
+              "port": "o_req_wr",
+              "expr": "w_req_wr"
+            },
+            {
+              "port": "o_mem_wr_en",
+              "expr": "w_mem_wr_en"
+            },
+            {
+              "port": "o_mem_wr_addr",
+              "expr": "w_mem_wr_addr"
+            },
+            {
+              "port": "o_mem_wr_data",
+              "expr": "w_mem_wr_data"
+            }
+          ]
+        },
+        {
+          "inst": "u_vlsit_sfifo_rd",
+          "module": "m_vlsit_sfifo_rd",
+          "file": "rtl/m_vlsit_sfifo_top.sv",
+          "line": 107,
+          "param_overrides": [
+            {
+              "name": "PARA_SFIFO_DEPTH",
+              "value": "PARA_SFIFO_DEPTH"
+            },
+            {
+              "name": "PARA_SFIFO_DATA_W",
+              "value": "PARA_SFIFO_DATA_W"
+            },
+            {
+              "name": "PARA_SFIFO_PTR_RETIME",
+              "value": "PARA_SFIFO_PTR_RETIME"
+            }
+          ],
+          "array": "",
+          "generate": [],
+          "connections": [
+            {
+              "port": "i_clk_rd",
+              "expr": "i_clk_rd"
+            },
+            {
+              "port": "i_rst_n_rd",
+              "expr": "i_rst_n_rd"
+            },
+            {
+              "port": "i_rd_en",
+              "expr": "i_rd_en"
+            },
+            {
+              "port": "i_empty_thr",
+              "expr": "i_empty_thr"
+            },
+            {
+              "port": "i_wr_ptr",
+              "expr": "w_wr_ptr"
+            },
+            {
+              "port": "i_req_wr",
+              "expr": "w_req_wr"
+            },
+            {
+              "port": "i_mem_rd_data",
+              "expr": "w_mem_rd_data"
+            },
+            {
+              "port": "o_rd_data",
+              "expr": "o_rd_data"
+            },
+            {
+              "port": "o_empty",
+              "expr": "o_empty"
+            },
+            {
+              "port": "o_empty_thr",
+              "expr": "o_empty_thr"
+            },
+            {
+              "port": "o_underflow",
+              "expr": "o_underflow"
+            },
+            {
+              "port": "o_rd_blk",
+              "expr": "o_rd_blk"
+            },
+            {
+              "port": "o_rd_ptr",
+              "expr": "w_rd_ptr"
+            },
+            {
+              "port": "o_ack_rd",
+              "expr": "w_ack_rd"
+            },
+            {
+              "port": "o_mem_rd_addr",
+              "expr": "w_mem_rd_addr"
+            }
+          ]
+        },
+        {
+          "inst": "u_vlsit_sfifo_mem",
+          "module": "m_vlsit_sfifo_mem",
+          "file": "rtl/m_vlsit_sfifo_top.sv",
+          "line": 130,
+          "param_overrides": [
+            {
+              "name": "PARA_SFIFO_DEPTH",
+              "value": "PARA_SFIFO_DEPTH"
+            },
+            {
+              "name": "PARA_SFIFO_DATA_W",
+              "value": "PARA_SFIFO_DATA_W"
+            },
+            {
+              "name": "PARA_SFIFO_MEM_USE_MACRO",
+              "value": "PARA_SFIFO_MEM_USE_MACRO"
+            }
+          ],
+          "array": "",
+          "generate": [],
+          "connections": [
+            {
+              "port": "i_clk_wr",
+              "expr": "i_clk_wr"
+            },
+            {
+              "port": "i_wr_en",
+              "expr": "w_mem_wr_en"
+            },
+            {
+              "port": "i_wr_addr",
+              "expr": "w_mem_wr_addr"
+            },
+            {
+              "port": "i_wr_data",
+              "expr": "w_mem_wr_data"
+            },
+            {
+              "port": "i_clk_rd",
+              "expr": "i_clk_rd"
+            },
+            {
+              "port": "i_rd_addr",
+              "expr": "w_mem_rd_addr"
+            },
+            {
+              "port": "o_rd_data",
+              "expr": "w_mem_rd_data"
+            }
+          ]
+        }
+      ],
+      "lines": 127,
+      "child_modules": [
+        "m_vlsit_sfifo_mem",
+        "m_vlsit_sfifo_rd",
+        "m_vlsit_sfifo_wr"
+      ]
+    },
+    "m_vlsit_sfifo_wr": {
+      "name": "m_vlsit_sfifo_wr",
+      "file": "rtl/m_vlsit_sfifo_wr.sv",
+      "line": 19,
+      "params": [
+        {
+          "name": "PARA_SFIFO_DEPTH",
+          "default": "8",
+          "kind": "parameter"
+        },
+        {
+          "name": "PARA_SFIFO_DATA_W",
+          "default": "32",
+          "kind": "parameter"
+        },
+        {
+          "name": "PARA_SFIFO_PTR_RETIME",
+          "default": "0",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_ADDR_W",
+          "default": "$clog2(PARA_SFIFO_DEPTH)",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_PTR_W",
+          "default": "$clog2(2 * PARA_SFIFO_DEPTH)",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_OCC_W",
+          "default": "$clog2(PARA_SFIFO_DEPTH + 1)",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_PTR_MOD",
+          "default": "2 * PARA_SFIFO_DEPTH",
+          "kind": "parameter"
+        },
+        {
+          "name": "LPARA_ARITH_W",
+          "default": "32",
+          "kind": "parameter"
+        }
+      ],
+      "ports": [
+        {
+          "name": "i_clk_wr",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 37
+        },
+        {
+          "name": "i_rst_n_wr",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 37
+        },
+        {
+          "name": "i_wr_en",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 37
+        },
+        {
+          "name": "i_wr_data",
+          "dir": "input",
+          "width": "[PARA_SFIFO_DATA_W-1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 37
+        },
+        {
+          "name": "i_full_thr",
+          "dir": "input",
+          "width": "[LPARA_OCC_W-1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 37
+        },
+        {
+          "name": "o_full",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 37
+        },
+        {
+          "name": "o_full_thr",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 37
+        },
+        {
+          "name": "o_overflow",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 37
+        },
+        {
+          "name": "i_rst_n_sw",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 37
+        },
+        {
+          "name": "o_sw_rst_busy",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 37
+        },
+        {
+          "name": "o_req_wr",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 37
+        },
+        {
+          "name": "i_ack_rd",
+          "dir": "input",
+          "width": "",
+          "type": "wire",
+          "unpacked": "",
+          "line": 37
+        },
+        {
+          "name": "i_rd_ptr",
+          "dir": "input",
+          "width": "[LPARA_PTR_W-1:0]",
+          "type": "wire",
+          "unpacked": "",
+          "line": 37
+        },
+        {
+          "name": "o_wr_ptr",
+          "dir": "output",
+          "width": "[LPARA_PTR_W-1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 37
+        },
+        {
+          "name": "o_mem_wr_en",
+          "dir": "output",
+          "width": "",
+          "type": "logic",
+          "unpacked": "",
+          "line": 37
+        },
+        {
+          "name": "o_mem_wr_addr",
+          "dir": "output",
+          "width": "[LPARA_ADDR_W-1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 37
+        },
+        {
+          "name": "o_mem_wr_data",
+          "dir": "output",
+          "width": "[PARA_SFIFO_DATA_W-1:0]",
+          "type": "logic",
+          "unpacked": "",
+          "line": 37
+        }
+      ],
+      "instances": [],
+      "lines": 224,
+      "child_modules": []
+    }
+  },
+  "unreachable_modules": []
+}
