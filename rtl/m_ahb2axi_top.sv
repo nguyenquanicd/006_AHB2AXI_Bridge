@@ -87,6 +87,15 @@ module m_ahb2axi_top #(
   output logic        o_axi_rready
 );
 
+  // Instantiate an intentionally undefined module only for illegal overrides.
+  // This makes elaboration fail even when the tool treats $error as a warning.
+  if (PARA_RD_ID_COUNT < 32'd1 || PARA_RD_ID_COUNT > 32'd8) begin : gen_invalid_rd_id_count
+    m_ahb2axi_invalid_parameter_rd_id_count_out_of_range u_invalid_parameter ();
+  end
+  if (PARA_WR_ID_COUNT < 32'd1 || PARA_WR_ID_COUNT > 32'd8) begin : gen_invalid_wr_id_count
+    m_ahb2axi_invalid_parameter_wr_id_count_out_of_range u_invalid_parameter ();
+  end
+
   // The top remains structural and passes the two static ID-count parameters unchanged.
   m_ahb2axi_ctrl #(
     .PARA_RD_ID_COUNT (PARA_RD_ID_COUNT),
