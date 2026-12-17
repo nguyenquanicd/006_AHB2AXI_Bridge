@@ -1,0 +1,9 @@
+CASE= misaligned_seq SEED=0
+CHECKPOINT first_address_accepted t=45 ns HADDR=00000100 stalls=0
+CHECKPOINT second_address_accepted t=55 ns HADDR=00000104 stalls=0
+DRIVE third_SEQ address=00000109 t=60 ns burst_end=0
+WATCHDOG misaligned_address_blocked stalls=32 error_cycles=0 address=00000109
+TB_RESULT: FAIL misaligned_address_blocked t=375 ns HREADY=0 HRESP=0 AW=0 W=0 B=0
+[375 ns] %Fatal: tb_hready_local_reject.sv:52: Assertion failed in tb_hready_local_reject.require_check: check failed
+%Error: C:\HQuan\102_MyGithub\VLSIT_OPEN_IP_CORE\006_AHB2AXI_Bridge\sim\tests\tb_hready_local_reject.sv:52: Verilog $stop
+Aborting...

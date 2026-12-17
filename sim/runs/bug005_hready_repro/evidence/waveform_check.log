@@ -1,0 +1,4 @@
+PASS: 58 trace timestamps, 85 to 370 ns.
+Throughout interval: HADDR=0x109, HTRANS=SEQ, HREADY=HRESP=0;
+w_input_err=1; w_req_ready, w_req_hs, w_burst_end, w_burst_term, w_cap_stop all 0;
+WR_CAPTURE state 5; captured address and data counts both 2; AWVALID/WVALID/BVALID all 0.

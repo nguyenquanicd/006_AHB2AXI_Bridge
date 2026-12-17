@@ -1,0 +1,44 @@
+CASE=7 SEED=0
+TB_RESULT: PASS reset_outputs
+TB_RESULT: PASS nonterminal_early_okay_without_aw
+TB_RESULT: PASS terminal_data_phase_held
+TB_RESULT: PASS aw_no_extra_issue
+TB_RESULT: PASS aw_address_order
+TB_RESULT: PASS aw_preserves_size_and_type
+TB_RESULT: PASS aw_length
+TB_RESULT: PASS first_drain_aw_within_six_cycles
+TB_RESULT: PASS w_no_extra_issue
+TB_RESULT: PASS w_payload
+TB_RESULT: PASS wlast_position
+TB_RESULT: PASS aw_no_extra_issue
+TB_RESULT: PASS aw_address_order
+TB_RESULT: PASS aw_preserves_size_and_type
+TB_RESULT: PASS aw_length
+TB_RESULT: PASS w_no_extra_issue
+TB_RESULT: PASS w_payload
+TB_RESULT: PASS wlast_position
+TB_RESULT: PASS error_after_all_b
+TB_RESULT: PASS two_cycle_error_shape
+TB_RESULT: PASS error_after_all_b
+TB_RESULT: PASS two_cycle_error_shape
+TB_RESULT: PASS terminal_status_on_original_beat
+TB_RESULT: PASS completion_after_all_b
+TB_RESULT: PASS one_terminal_response
+TB_RESULT: PASS exact_error_cycles
+TB_RESULT: PASS all_aw_seen
+TB_RESULT: PASS all_data_seen
+TB_RESULT: PASS all_b_seen
+TB_RESULT: PASS aw_no_extra_issue
+TB_RESULT: PASS aw_address_order
+TB_RESULT: PASS aw_preserves_size_and_type
+TB_RESULT: PASS aw_length
+TB_RESULT: PASS w_no_extra_issue
+TB_RESULT: PASS w_payload
+TB_RESULT: PASS wlast_position
+TB_RESULT: PASS new_manager_independent_okay
+TB_RESULT: PASS new_manager_one_axi_single
+TB_CASE_COMPLETE 7
+- C:\HQuan\102_MyGithub\VLSIT_OPEN_IP_CORE\006_AHB2AXI_Bridge\sim\tests\tb_bridge_burst_end.sv:255: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01
+- Verilator: $finish at 330ns; walltime 0.002 s; speed 142.752 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB

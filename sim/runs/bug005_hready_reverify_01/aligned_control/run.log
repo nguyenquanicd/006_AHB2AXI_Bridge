@@ -1,0 +1,12 @@
+CASE=aligned_control SEED=0
+CHECKPOINT first_address_accepted t=45 ns HADDR=00000100 stalls=0
+CHECKPOINT second_address_accepted t=55 ns HADDR=00000104 stalls=0
+DRIVE third_SEQ address=00000108 t=60 ns burst_end=0
+CHECKPOINT third_address_accepted t=85 ns HADDR=00000108 stalls=2
+CHECKPOINT fourth_address_accepted t=95 ns HADDR=0000010c stalls=0
+CHECKPOINT full_burst_completion t=215 ns HADDR=0000010c stalls=11
+TB_RESULT: PASS case_complete
+- C:\HQuan\102_MyGithub\VLSIT_OPEN_IP_CORE\006_AHB2AXI_Bridge\sim\tests\tb_hready_local_reject.sv:145: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01
+- Verilator: $finish at 215ns; walltime 0.006 s; speed 38.910 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB

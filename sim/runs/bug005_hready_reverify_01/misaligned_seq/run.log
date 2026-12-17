@@ -1,0 +1,11 @@
+CASE= misaligned_seq SEED=0
+CHECKPOINT first_address_accepted t=45 ns HADDR=00000100 stalls=0
+CHECKPOINT second_address_accepted t=55 ns HADDR=00000104 stalls=0
+DRIVE third_SEQ address=00000109 t=60 ns burst_end=0
+CHECKPOINT misaligned_address_blocked t=85 ns HADDR=00000109 stalls=2
+CHECKPOINT rejected_data_phase t=245 ns HADDR=00000109 stalls=15
+TB_RESULT: PASS case_complete
+- C:\HQuan\102_MyGithub\VLSIT_OPEN_IP_CORE\006_AHB2AXI_Bridge\sim\tests\tb_hready_local_reject.sv:145: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01
+- Verilator: $finish at 245ns; walltime 0.007 s; speed 34.586 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
