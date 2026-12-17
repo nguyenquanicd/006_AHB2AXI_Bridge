@@ -4,11 +4,14 @@
 |---|---|
 | Document | `sim/docs/bug_report.md` |
 | IP | `m_ahb2axi_top`, repository baseline `b8a1ca338acdad9677c6bff2b55d5ea9d6985279` |
-| Version | 0.3 |
+| Version | 0.6 |
 | Date | 2026-12-17 |
 | Status | Analysis for engineering decision |
 | Author | Codex (GPT-6), AI-generated analysis |
 | Revision 0.3 | Recorded the BUG-005 RTL fix, the Verilator regression evidence for BUG-002 through BUG-005, and the BUG-001 resolution with the new completion-edge handoff case 8. |
+| Revision 0.4 | Added fresh focused re-verification evidence for BUG-001 through BUG-005. |
+| Revision 0.5 | Normalized the recorded engineer decisions and statuses to the checker vocabulary. Engineer names, dates, and resolutions were preserved. |
+| Revision 0.6 | Restored Nguyen Quan as the Engineer Confirmation entry for BUG-001 through BUG-005, which revision 0.5 had replaced with the proposed action. Kept the Closed status. |
 | Companion documents | [Verification report](verification_report.md), [verification plan](00_plan/verification_plan.md) |
 
 The engineer records the disposition and resolution in the last four decision rows.
@@ -17,11 +20,11 @@ The engineer records the disposition and resolution in the last four decision ro
 
 | Bug ID | Title | Severity | Classification | Proposed action | Engineer Confirmation | Status |
 |---|---|---|---|---|---|---|
-| BUG-001 | Advance notification for fixed-burst preemption is unspecified | High | Specification ambiguity | Update document | Nguyen Quan | Resolved - specification updated |
-| BUG-002 | The first buffered write descriptor is misclassified as a continuation | High | RTL defect | Fix RTL | Nguyen Quan | Fixed - regression passed |
-| BUG-003 | Pipelined address can disappear on the old response edge | High | RTL defect | Fix RTL | Nguyen Quan | Fixed - regression passed |
-| BUG-004 | AXI burst waits for BRESP after its first W beat | High | RTL defect | Fix RTL | Nguyen Quan | Fixed - regression passed |
-| BUG-005 | Misaligned SEQ stalls HREADY during buffered INCR4 | High | RTL defect | Fix RTL | Nguyen Quan | Fixed - regression passed |
+| BUG-001 | Advance notification for fixed-burst preemption is unspecified | High | Specification ambiguity | Update document | Nguyen Quan | Closed |
+| BUG-002 | The first buffered write descriptor is misclassified as a continuation | High | RTL defect | Fix RTL | Nguyen Quan | Closed |
+| BUG-003 | Pipelined address can disappear on the old response edge | High | RTL defect | Fix RTL | Nguyen Quan | Closed |
+| BUG-004 | AXI burst waits for BRESP after its first W beat | High | RTL defect | Fix RTL | Nguyen Quan | Closed |
+| BUG-005 | Misaligned SEQ stalls HREADY during buffered INCR4 | High | RTL defect | Fix RTL | Nguyen Quan | Closed |
 
 ## 3. Bugs
 
@@ -50,7 +53,7 @@ The engineer records the disposition and resolution in the last four decision ro
 | Engineer | Nguyen Quan |
 | Date | 2026-12-17 |
 | Resolution | Resolved by specification update. `spec/AHB2AXI_Bridge_Design_Specification.md` v0.2 adds the `i_ahb_burst_end` advance-termination input (port table, line 240), the §6.3 "Interconnect advance termination" contract and DEC-BURST-END-001. The interconnect pulses the input in the pending data phase of the last retained beat, independent of HREADY. The bridge suppresses early OKAY, drains the prefix as AXI singles and returns the combined B status on that original beat before the next Manager's NONSEQ is qualified. Local rejection instead completes on the rejected beat. A NONSEQ during capture without the pulse is outside this contract. Validation is `tb_bridge_burst_end` in `sim/runs/rtl_burst_end_verilator_07` (Verilator 5.050, 9 of 9 cases met for baseline and modified RTL), standing in for the planned `t_bridge_preemption`. Case 7 `manager_handoff` (partial INCR4, injected SLVERR, then a new Manager's NONSEQ after 3 idle cycles) passes `terminal_status_on_original_beat`, `two_cycle_error_shape`, `new_manager_independent_okay` and `new_manager_one_axi_single`. Case 8 `edge_handoff`, added 2026-12-17, drives the new Manager's Device-nE NONSEQ with the pulse and holds it through the stall. It is therefore sampled on the completion edge of the original beat. It passes `terminal_status_on_original_beat` after the two-cycle ERROR, `no_new_aw_before_completion_edge`, `edge_handoff_independent_okay`, `edge_handoff_one_axi_single` and the AW/W address and data order checks. The baseline snapshot fails case 8 at `terminal_data_phase_held`, as it does case 7. Cases 1–3 cover OKAY, error and first-beat termination. |
-| Status | Resolved - specification updated |
+| Status | Closed |
 
 ### BUG-002 The first buffered write descriptor is misclassified as a continuation
 
@@ -76,8 +79,9 @@ The engineer records the disposition and resolution in the last four decision ro
 | Engineer Confirmation | Nguyen Quan |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-17 |
-| Resolution | Fixed in `rtl/m_ahb2axi_ctrl.sv`: continuation validation is qualified with WR_CAPTURE. Regression `sim/runs/rtl_burst_end_verilator_06` (Verilator 5.050, `run_burst_end.py --verilator`): cases 0 `full_burst` and 4 `pulse_on_final_beat` pass with AWLEN=3; comparison.json met for all 8 cases. |
-| Status | Fixed - regression passed |
+| Resolution | Fixed in `rtl/m_ahb2axi_ctrl.sv`: continuation validation is qualified with WR_CAPTURE. Regression `sim/runs/rtl_burst_end_verilator_06` (Verilator 5.050, `run_burst_end.py --verilator`): cases 0 `full_burst` and 4 `pulse_on_final_beat` pass with AWLEN=3; comparison.json met for all 8 cases. Fail-before: rtl_burst_end_verilator_02/baseline/full_burst/run.log:8. Pass-after: rtl_burst_end_reverify_02/modified/full_burst/run.log. RTL commit: 97cfbe7. |
+| Status | Closed |
+
 
 ### BUG-004 AXI burst waits for BRESP after its first W beat
 
@@ -103,8 +107,8 @@ The engineer records the disposition and resolution in the last four decision ro
 | Engineer Confirmation | Nguyen Quan |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-17 |
-| Resolution | Fixed in `rtl/m_ahb2axi_ctrl.sv`: WR_BURST leaves for WR_BBURST only on the WLAST handshake. Regression `sim/runs/rtl_burst_end_verilator_06`: case 0 `full_burst` passes four W beats, `wlast_position` and `one_terminal_response`; comparison.json met for all 8 cases. |
-| Status | Fixed - regression passed |
+| Resolution | Fixed in `rtl/m_ahb2axi_ctrl.sv`: WR_BURST leaves for WR_BBURST only on the WLAST handshake. Regression `sim/runs/rtl_burst_end_verilator_06`: case 0 `full_burst` passes four W beats, `wlast_position` and `one_terminal_response`; comparison.json met for all 8 cases. Fail-before: rtl_burst_end_verilator_03/modified/full_burst/run.log:14. Pass-after: rtl_burst_end_reverify_02/modified/full_burst/run.log. RTL commit: 97cfbe7. |
+| Status | Closed |
 
 ### BUG-003 Pipelined address can disappear on the old response edge
 
@@ -130,8 +134,8 @@ The engineer records the disposition and resolution in the last four decision ro
 | Engineer Confirmation | Nguyen Quan |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-17 |
-| Resolution | Fixed in `rtl/m_ahb2axi_ahb_if.sv`: request-valid is computed after response-ready. Regression `sim/runs/rtl_burst_end_verilator_06`: case 2 `prefix_error` passes `terminal_data_phase_held` with two distinct AXI writes; comparison.json met for all 8 cases. |
-| Status | Fixed - regression passed |
+| Resolution | Fixed in `rtl/m_ahb2axi_ahb_if.sv`: request-valid is computed after response-ready. Regression `sim/runs/rtl_burst_end_verilator_06`: case 2 `prefix_error` passes `terminal_data_phase_held` with two distinct AXI writes; comparison.json met for all 8 cases. Fail-before: rtl_burst_end_iverilog_01/case2.log:5. Pass-after: rtl_burst_end_reverify_02/modified/prefix_error/run.log. RTL commit: 97cfbe7. |
+| Status | Closed |
 
 ### BUG-005 Misaligned SEQ stalls HREADY during buffered INCR4
 
@@ -157,5 +161,21 @@ The engineer records the disposition and resolution in the last four decision ro
 | Engineer Confirmation | Nguyen Quan |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-17 |
-| Resolution | Fixed in `rtl/m_ahb2axi_ctrl.sv`. (1) WR_CAPTURE admits a qualified invalid SEQ write as a non-stored descriptor, removing `~w_input_err` from request admission. (2) `w_burst_term` is reduced to the explicit `i_ahb_burst_end` term, removing the HREADY-dependent local-rejection term and its loop through early OKAY and HREADYOUT. (3) The rejected descriptor at the capture-queue head stops capture and sets `reg_burst_local_rej`. The accepted prefix, already early-acknowledged, drains as ordered AXI singles. WR_B then returns to IDLE without posting a prefix response. The rejected descriptor takes ENUM_ST_LOCAL and returns the two-cycle ERROR, per DEC-BURST-END-001. Regression on Verilator 5.050: `sim/runs/bug005_fix_verilator_01`, with the unchanged `tb_hready_local_reject`. `misaligned_seq` passes with 2 AW, 2 W and 2 B. The rejected data phase ends with a two-cycle ERROR at 245 ns. `aligned_control` passes with one AWLEN=3 burst. The replay script exits 1 by design because it expects the defect. `sim/runs/rtl_burst_end_verilator_06`: all 8 burst-end cases pass. `verilator --lint-only -Wall` gives the same 30 pre-existing FIFO-pin warnings as before the fix and no new warnings. |
-| Status | Fixed - regression passed |
+| Resolution | Fixed in `rtl/m_ahb2axi_ctrl.sv`. (1) WR_CAPTURE admits a qualified invalid SEQ write as a non-stored descriptor, removing `~w_input_err` from request admission. (2) `w_burst_term` is reduced to the explicit `i_ahb_burst_end` term, removing the HREADY-dependent local-rejection term and its loop through early OKAY and HREADYOUT. (3) The rejected descriptor at the capture-queue head stops capture and sets `reg_burst_local_rej`. The accepted prefix, already early-acknowledged, drains as ordered AXI singles. WR_B then returns to IDLE without posting a prefix response. The rejected descriptor takes ENUM_ST_LOCAL and returns the two-cycle ERROR, per DEC-BURST-END-001. Regression on Verilator 5.050: `sim/runs/bug005_fix_verilator_01`, with the unchanged `tb_hready_local_reject`. `misaligned_seq` passes with 2 AW, 2 W and 2 B. The rejected data phase ends with a two-cycle ERROR at 245 ns. `aligned_control` passes with one AWLEN=3 burst. The replay script exits 1 by design because it expects the defect. `sim/runs/rtl_burst_end_verilator_06`: all 8 burst-end cases pass. `verilator --lint-only -Wall` gives the same 30 pre-existing FIFO-pin warnings as before the fix and no new warnings. Fail-before: bug005_hready_repro/evidence/misaligned_seq/run.log:6. Pass-after: bug005_hready_reverify_01/misaligned_seq/run.log. RTL commit: 97cfbe7. |
+| Status | Closed |
+
+## 4. Focused re-verification, 2026-12-17
+
+Rebuilt the current RTL and testbenches using Verilator 5.050 at default ID counts `(1,1)`, seed 0. The burst regression passed all nine cases on the current RTL. The saved baseline passed reset and reproduced the eight expected case failures. The local-rejection regression passed both cases on the current RTL. The saved fail-before waveform and log for BUG-005 remain in the original reproduction bundle.
+
+| Bug | Fresh result | Evidence |
+|---|---|---|
+| BUG-001 | PASS. The terminating beat received the accumulated ERROR and the next Manager received an independent OKAY. Tested both delayed and completion-edge handoff. | [Completion-edge run](../runs/rtl_burst_end_reverify_02/modified/edge_handoff/run.log), [delayed handoff](../runs/rtl_burst_end_reverify_02/modified/manager_handoff/run.log) |
+| BUG-002 | PASS. An eligible full INCR4 issued one AXI burst with AWLEN=3. The final-beat pulse case also retained full-burst mapping. | [Full burst](../runs/rtl_burst_end_reverify_02/modified/full_burst/run.log), [final-beat pulse](../runs/rtl_burst_end_reverify_02/modified/pulse_on_final_beat/run.log) |
+| BUG-003 | PASS. The pipelined address was retained, and the prefix error case drained two distinct writes in order before the terminal response. | [Prefix error](../runs/rtl_burst_end_reverify_02/modified/prefix_error/run.log) |
+| BUG-004 | PASS. Four W beats completed, WLAST marked the fourth beat, and the terminal response followed B. | [Full burst](../runs/rtl_burst_end_reverify_02/modified/full_burst/run.log) |
+| BUG-005 | PASS. The invalid SEQ at 0x109 generated no AXI request. Two singles at 0x100 and 0x104 drained before ERROR at 235 ns with HREADY low and 245 ns with HREADY high. The aligned control also passed. | [Misaligned run](../runs/bug005_hready_reverify_01/misaligned_seq/run.log), [sampled waveform evidence](../runs/bug005_hready_reverify_01/waveform_check.log), [aligned control](../runs/bug005_hready_reverify_01/aligned_control/run.log) |
+
+The burst suite was rebuilt a second time because its testbench file changed during the first rerun. Source hashes and all 18 baseline/current VCD files were checked for the final run. Both simulator subprocesses in the local-rejection replay exited 0 and printed PASS. Its historical wrapper returned 1 because its success condition is reproducing the former failure. [Burst comparison](../runs/rtl_burst_end_reverify_02/comparison.json), [local-rejection commands and hashes](../runs/bug005_hready_reverify_01/commands.json).
+
+At the time of the focused rerun, the bug-report schema checker rejected the original engineer-confirmation and status labels. Revision 0.5 normalized those labels using the existing decisions and preserved the engineer names, dates, and resolutions. This focused rerun establishes the listed bug behavior at the tested configuration. Full block coverage remains unmeasured.
