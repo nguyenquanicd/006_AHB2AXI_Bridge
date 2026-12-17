@@ -1,0 +1,23 @@
+<mxfile host="app.diagrams.net"><diagram id="dv_structure" name="Testbench structure"><mxGraphModel page="1" pageWidth="1250" pageHeight="420"><root>
+<mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="top" value="tb_bridge_top" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="36" y="45" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="clock" value="clock_reset" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="286" y="45" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="test" value="bridge_case" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="286" y="160" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="if" value="bridge_interfaces" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="510" y="45" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="d" value="m_ahb2axi_top (DUT)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="770" y="45" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="bind" value="bridge_bind" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="770" y="160" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="env" value="bridge_env" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="510" y="160" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="ahb" value="ahb_bfm" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="470" y="260" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="axi" value="axi_bfm" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="660" y="260" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="mon" value="bridge_monitor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="850" y="260" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="e0" value="Instances" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="top" target="clock" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e1" value="Scenario entry" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="top" target="test" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e2" value="Shared CLK / reset" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="clock" target="if" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e3" value="AHB / AXI pins" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="if" target="d" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e4" value="Pin assertions" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="d" target="bind" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e5" value="Scenario schedule" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="test" target="env" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e6" value="Commands" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="env" target="ahb" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e7" value="Response schedule" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="env" target="axi" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e8" value="Passive sampling" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="env" target="mon" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="legend" value="Green: stimulus, control or prediction. Blue: passive checks or capture. Gray: DUT. Arrows show direction." style="text;html=1;align=left;" vertex="1" parent="1"><mxGeometry x="35" y="355" width="780" height="30" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>

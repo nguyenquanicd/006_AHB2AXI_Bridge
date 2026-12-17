@@ -7,8 +7,8 @@
 | Verification level | Block |
 | Repository baseline inspected | `b8a1ca338acdad9677c6bff2b55d5ea9d6985279` |
 | Design specification | `VLSIT-AHB2AXI-SPEC` v0.2. The user selected advance notification. |
-| Verification plan and G0 | Draft updated for the new input. All three former interface-contract blockers are now specified. G0 is pending. |
-| Coverage target | Proposed 100% for each approved requirement, functional, assertion and supported code coverage metric, with separate denominators |
+| Verification plan and G0 | The project owner approved vplan v0.2 on 2026-12-17. The checker passed all 52 planned obligations. Option A was selected. G1 approval of the [design verification specification](00_plan/dv_spec.md) is pending. |
+| Coverage target | 100% for each approved requirement, functional, assertion and supported code coverage metric, with separate denominators |
 | Coverage measurements | Not measured. No coverage data for this baseline was found in the project. |
 | Execution | 8/8 focused cases pass on the updated RTL. The block coverage campaign, formal proof and cold replay have not run. |
 | Workspace integrity check | Pending. The package checker returned `ERROR: no retained baseline`. |

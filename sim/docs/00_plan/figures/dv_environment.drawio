@@ -1,0 +1,23 @@
+<mxfile host="app.diagrams.net"><diagram id="dv_environment" name="Environment"><mxGraphModel page="1" pageWidth="1250" pageHeight="420"><root>
+<mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="test" value="bridge_case" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="36" y="45" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="model" value="bridge_reference.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="36" y="192" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="ahb" value="ahb_bfm" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="278" y="44" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="axi" value="axi_bfm" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="278" y="192" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="dut" value="m_ahb2axi_top (DUT)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="510" y="119" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="mon" value="bridge_monitor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="770" y="44" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="chk" value="bridge_checkers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="770" y="119" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="score" value="bridge_scoreboard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="770" y="194" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="cov" value="bridge_coverage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#475569;fontSize=12;" vertex="1" parent="1"><mxGeometry x="1010" y="194" width="190" height="42" as="geometry"/></mxCell>
+<mxCell id="e0" value="AHB vectors" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="test" target="ahb" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e1" value="Scenario input" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="test" target="model" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e2" value="Endpoint schedule" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="test" target="axi" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e3" value="AHB / burst-end" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="ahb" target="dut" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e4" value="AXI target inputs" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="axi" target="dut" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e5" value="Bus sample" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="dut" target="mon" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e6" value="Protocol signals" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="dut" target="chk" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e7" value="Handshakes" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="mon" target="score" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e8" value="Expected records" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="model" target="score" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e9" value="Matched events" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" source="score" target="cov" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="legend" value="Green: stimulus, control or prediction. Blue: passive checks or capture. Gray: DUT. Arrows show direction." style="text;html=1;align=left;" vertex="1" parent="1"><mxGeometry x="35" y="355" width="780" height="30" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>
