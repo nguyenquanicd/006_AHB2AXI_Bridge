@@ -1,0 +1,4 @@
+BRIDGE_START test=t_bridge_aggregate seed=1 rd=1 wr=1
+[445000] %Fatal: bridge_vectors.sv:92: Assertion failed in TOP.bridge_vectors.check: BRIDGE_FAIL aw_waits_for_wvalid_deadlock index=32
+%Error: C:\HQuan\102_MyGithub\VLSIT_OPEN_IP_CORE\006_AHB2AXI_Bridge\sim\runs\bridge_g5_cfg_rd1_wr1_002\inputs\env\bridge_vectors.sv:92: Verilog $stop
+Aborting...

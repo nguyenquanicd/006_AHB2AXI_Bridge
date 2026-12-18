@@ -1,0 +1,69 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "bridge_static_catalog_001/cfg_rd0_wr1",
+      "test": "t_bridge_invalid_id",
+      "config": "cfg_rd0_wr1",
+      "seed": "0",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "bridge_static_catalog_002/cfg_rd0_wr1",
+      "test": "t_bridge_invalid_id",
+      "config": "cfg_rd0_wr1",
+      "seed": "0",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "bridge_static_catalog_001/cfg_rd1_wr0",
+      "test": "t_bridge_invalid_id",
+      "config": "cfg_rd1_wr0",
+      "seed": "0",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "bridge_static_catalog_002/cfg_rd1_wr0",
+      "test": "t_bridge_invalid_id",
+      "config": "cfg_rd1_wr0",
+      "seed": "0",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "bridge_static_catalog_001/cfg_rd9_wr1",
+      "test": "t_bridge_invalid_id",
+      "config": "cfg_rd9_wr1",
+      "seed": "0",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "bridge_static_catalog_002/cfg_rd9_wr1",
+      "test": "t_bridge_invalid_id",
+      "config": "cfg_rd9_wr1",
+      "seed": "0",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "bridge_static_catalog_001/cfg_rd1_wr9",
+      "test": "t_bridge_invalid_id",
+      "config": "cfg_rd1_wr9",
+      "seed": "0",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "bridge_static_catalog_002/cfg_rd1_wr9",
+      "test": "t_bridge_invalid_id",
+      "config": "cfg_rd1_wr9",
+      "seed": "0",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

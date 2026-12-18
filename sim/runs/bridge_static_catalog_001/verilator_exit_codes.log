@@ -1,0 +1,4 @@
+cfg_rd0_wr1 exit=0
+cfg_rd1_wr0 exit=0
+cfg_rd9_wr1 exit=0
+cfg_rd1_wr9 exit=0
