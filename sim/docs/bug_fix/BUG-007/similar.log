@@ -1,0 +1,11 @@
+== rtl\m_ahb2axi_ahb_if.sv (1)
+  106: o_req_valid = i_ahb_hsel & i_ahb_hready & i_ahb_htrans[1] &
+== rtl\m_ahb2axi_ctrl.sv (4)
+  697: w_axi_aw_valid = ~reg_aw_done;
+  698: w_axi_w_valid  = reg_aw_done & ~reg_w_done;
+  717: w_axi_aw_valid = ~reg_aw_done;
+  718: w_axi_w_valid  = reg_aw_done & ~reg_w_done;
+RESULT: 5 hits in 4 files
+== rtl\m_ahb2axi_ctrl.sv (1)
+  452: assign w_reg_rsp_ready = w_ahb_rsp_ready & ~reg_early_rsp_valid &
+RESULT: 1 hits in 4 files

@@ -308,6 +308,7 @@ The bridge samples the pulse even when HREADY is low. It captures the targeted d
 #### AXI4 channel contract
 
 - AXI4 VALID and payload shall remain stable until READY handshakes. AXI outputs have no combinational dependency on AXI READY.
+- The write address and write data channels progress independently (REF-002 §A3.3.1). WVALID never waits for AWREADY or for AW acceptance, and AWVALID never waits for WREADY. W beats, including a whole aggregated burst, may be accepted before the AW handshake. Once asserted, AWVALID stays high until AWREADY even after its data has been accepted. The write response is consumed only after both the AW handshake and the WLAST handshake. A Subordinate may therefore hold AWREADY until it observes WVALID without deadlock (BUG-007).
 - At most one read and one write transaction may be outstanding. Reads are single-beat (`ARLEN=0`, `ARBURST=INCR`, `RLAST=1`). Writes are single-beat or fixed bursts up to 16 beats.
 - AXI ID width is 3 bits. Each direction uses its configured count and rotates through IDs `0..count-1` after each completed AXI transaction. Count >1 does not enable concurrent transactions.
 - AXI response latency is unbounded by this IP. If R or B response is not returned, the related AHB operation remains pending indefinitely.

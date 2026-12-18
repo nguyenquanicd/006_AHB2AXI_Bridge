@@ -693,9 +693,11 @@ module m_ahb2axi_ctrl #(
     if (reg_fsm_ctrl_current_state == ENUM_ST_RD_AR)
       w_axi_ar_valid = 1'b1;
 
-    if ((reg_fsm_ctrl_current_state == ENUM_ST_WR_SINGLE) & ~w_wr_data_empty) begin
+    // AW and W progress independently. AWVALID stays high after W drains the beat's data.
+    if ((reg_fsm_ctrl_current_state == ENUM_ST_WR_SINGLE) &
+        (~w_wr_data_empty | reg_w_done)) begin
       w_axi_aw_valid = ~reg_aw_done;
-      w_axi_w_valid  = reg_aw_done & ~reg_w_done;
+      w_axi_w_valid  = ~reg_w_done & ~w_wr_data_empty;
       w_axi_w_last   = 1'b1;
       w_axi_aw_len   = 8'd0;
       w_axi_aw_burst = 2'b01;
@@ -713,9 +715,11 @@ module m_ahb2axi_ctrl #(
       end
     end
 
-    if ((reg_fsm_ctrl_current_state == ENUM_ST_WR_BURST) & ~w_wr_data_empty) begin
+    // Burst W beats may precede the AW handshake; WLAST still marks the segment's last beat.
+    if ((reg_fsm_ctrl_current_state == ENUM_ST_WR_BURST) &
+        (~w_wr_data_empty | reg_w_done)) begin
       w_axi_aw_valid = ~reg_aw_done;
-      w_axi_w_valid  = reg_aw_done & ~reg_w_done;
+      w_axi_w_valid  = ~reg_w_done & ~w_wr_data_empty;
       w_axi_aw_addr  = reg_burst_addr[reg_burst_start[3:0]];
       w_axi_aw_len   = $bits(w_axi_aw_len)'(w_burst_sub_len - 5'd1);
       w_axi_aw_size  = reg_burst_size[reg_burst_start[3:0]];

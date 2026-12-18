@@ -1,0 +1,112 @@
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1102:6: Instance pin connected by name with empty reference: 'o_full_thr'
+ 1102 |     .o_full_thr     (),
+      |      ^~~~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.050
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1103:6: Instance pin connected by name with empty reference: 'o_overflow'
+ 1103 |     .o_overflow     (),
+      |      ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1105:6: Instance pin connected by name with empty reference: 'o_sw_rst_busy'
+ 1105 |     .o_sw_rst_busy  (),
+      |      ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1112:6: Instance pin connected by name with empty reference: 'o_empty_thr'
+ 1112 |     .o_empty_thr    (),
+      |      ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1113:6: Instance pin connected by name with empty reference: 'o_underflow'
+ 1113 |     .o_underflow    ()
+      |      ^~~~~~~~~~~
+%Warning-PINMISSING: rtl\m_ahb2axi_ctrl.sv:1095:5: Instance has missing pin: 'o_rd_blk'
+ 1095 |   ) u_vlsit_sfifo_top_0 (
+      |     ^~~~~~~~~~~~~~~~~~~
+                     rtl/../../002_SyncFIFO/rtl\m_vlsit_sfifo_top.sv:67:40: ... Location of port declaration
+   67 |   output logic                         o_rd_blk
+      |                                        ^~~~~~~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.050
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1126:6: Instance pin connected by name with empty reference: 'o_full_thr'
+ 1126 |     .o_full_thr     (),
+      |      ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1127:6: Instance pin connected by name with empty reference: 'o_overflow'
+ 1127 |     .o_overflow     (),
+      |      ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1129:6: Instance pin connected by name with empty reference: 'o_sw_rst_busy'
+ 1129 |     .o_sw_rst_busy  (),
+      |      ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1136:6: Instance pin connected by name with empty reference: 'o_empty_thr'
+ 1136 |     .o_empty_thr    (),
+      |      ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1137:6: Instance pin connected by name with empty reference: 'o_underflow'
+ 1137 |     .o_underflow    ()
+      |      ^~~~~~~~~~~
+%Warning-PINMISSING: rtl\m_ahb2axi_ctrl.sv:1119:5: Instance has missing pin: 'o_rd_blk'
+ 1119 |   ) u_vlsit_sfifo_top_1 (
+      |     ^~~~~~~~~~~~~~~~~~~
+                     rtl/../../002_SyncFIFO/rtl\m_vlsit_sfifo_top.sv:67:40: ... Location of port declaration
+   67 |   output logic                         o_rd_blk
+      |                                        ^~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1150:6: Instance pin connected by name with empty reference: 'o_full_thr'
+ 1150 |     .o_full_thr     (),
+      |      ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1151:6: Instance pin connected by name with empty reference: 'o_overflow'
+ 1151 |     .o_overflow     (),
+      |      ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1153:6: Instance pin connected by name with empty reference: 'o_sw_rst_busy'
+ 1153 |     .o_sw_rst_busy  (),
+      |      ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1160:6: Instance pin connected by name with empty reference: 'o_empty_thr'
+ 1160 |     .o_empty_thr    (),
+      |      ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1161:6: Instance pin connected by name with empty reference: 'o_underflow'
+ 1161 |     .o_underflow    ()
+      |      ^~~~~~~~~~~
+%Warning-PINMISSING: rtl\m_ahb2axi_ctrl.sv:1143:5: Instance has missing pin: 'o_rd_blk'
+ 1143 |   ) u_vlsit_sfifo_top_2 (
+      |     ^~~~~~~~~~~~~~~~~~~
+                     rtl/../../002_SyncFIFO/rtl\m_vlsit_sfifo_top.sv:67:40: ... Location of port declaration
+   67 |   output logic                         o_rd_blk
+      |                                        ^~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1174:6: Instance pin connected by name with empty reference: 'o_full_thr'
+ 1174 |     .o_full_thr     (),
+      |      ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1175:6: Instance pin connected by name with empty reference: 'o_overflow'
+ 1175 |     .o_overflow     (),
+      |      ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1177:6: Instance pin connected by name with empty reference: 'o_sw_rst_busy'
+ 1177 |     .o_sw_rst_busy  (),
+      |      ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1184:6: Instance pin connected by name with empty reference: 'o_empty_thr'
+ 1184 |     .o_empty_thr    (),
+      |      ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1185:6: Instance pin connected by name with empty reference: 'o_underflow'
+ 1185 |     .o_underflow    ()
+      |      ^~~~~~~~~~~
+%Warning-PINMISSING: rtl\m_ahb2axi_ctrl.sv:1167:5: Instance has missing pin: 'o_rd_blk'
+ 1167 |   ) u_vlsit_sfifo_top_3 (
+      |     ^~~~~~~~~~~~~~~~~~~
+                     rtl/../../002_SyncFIFO/rtl\m_vlsit_sfifo_top.sv:67:40: ... Location of port declaration
+   67 |   output logic                         o_rd_blk
+      |                                        ^~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1198:6: Instance pin connected by name with empty reference: 'o_full_thr'
+ 1198 |     .o_full_thr     (),
+      |      ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1199:6: Instance pin connected by name with empty reference: 'o_overflow'
+ 1199 |     .o_overflow     (),
+      |      ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1201:6: Instance pin connected by name with empty reference: 'o_sw_rst_busy'
+ 1201 |     .o_sw_rst_busy  (),
+      |      ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1208:6: Instance pin connected by name with empty reference: 'o_empty_thr'
+ 1208 |     .o_empty_thr    (),
+      |      ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl\m_ahb2axi_ctrl.sv:1209:6: Instance pin connected by name with empty reference: 'o_underflow'
+ 1209 |     .o_underflow    ()
+      |      ^~~~~~~~~~~
+%Warning-PINMISSING: rtl\m_ahb2axi_ctrl.sv:1191:5: Instance has missing pin: 'o_rd_blk'
+ 1191 |   ) u_vlsit_sfifo_top_4 (
+      |     ^~~~~~~~~~~~~~~~~~~
+                     rtl/../../002_SyncFIFO/rtl\m_vlsit_sfifo_top.sv:67:40: ... Location of port declaration
+   67 |   output logic                         o_rd_blk
+      |                                        ^~~~~~~~
+- V e r i l a t i o n   R e p o r t: Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702
+- Verilator: Built from 0.398 MB sources in 12 modules, into 0.378 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.242 s (elab=0.028, cvt=0.133, bld=0.000); cpu 0.000 s on 1 threads; allocated 23.012 MB

@@ -1,0 +1,75 @@
+== reg_aw_done: assign 7, decl 1, read 6
+  m_ahb2axi_ctrl.sv:145  decl    -                        logic        reg_aw_done;
+  m_ahb2axi_ctrl.sv:624  read    p_com_fsm_nxt            if ((reg_aw_done | w_axi_aw_hs) & (reg_w_done | w_axi_w_hs))
+  m_ahb2axi_ctrl.sv:650  read    p_com_fsm_nxt            if ((reg_aw_done | w_axi_aw_hs) & (reg_w_done | (w_axi_w_hs & w_axi_w_last)))
+  m_ahb2axi_ctrl.sv:697  read    p_com_axi_req            w_axi_aw_valid = ~reg_aw_done;
+  m_ahb2axi_ctrl.sv:698  read    p_com_axi_req            w_axi_w_valid  = reg_aw_done & ~reg_w_done;
+  m_ahb2axi_ctrl.sv:717  read    p_com_axi_req            w_axi_aw_valid = ~reg_aw_done;
+  m_ahb2axi_ctrl.sv:718  read    p_com_axi_req            w_axi_w_valid  = reg_aw_done & ~reg_w_done;
+  m_ahb2axi_ctrl.sv:787  assign  p_ff_ctrl                reg_aw_done                <= 1'b0;
+  m_ahb2axi_ctrl.sv:838  assign  p_ff_ctrl                reg_aw_done    <= 1'b0;
+  m_ahb2axi_ctrl.sv:886  assign  p_ff_ctrl                reg_aw_done     <= 1'b0;
+  m_ahb2axi_ctrl.sv:892  assign  p_ff_ctrl                reg_aw_done    <= 1'b0;
+  m_ahb2axi_ctrl.sv:899  assign  p_ff_ctrl                reg_aw_done <= 1'b1;
+  m_ahb2axi_ctrl.sv:905  assign  p_ff_ctrl                reg_aw_done <= 1'b1;
+  m_ahb2axi_ctrl.sv:918  assign  p_ff_ctrl                reg_aw_done <= 1'b0;
+== reg_w_done: assign 7, decl 1, read 4
+  m_ahb2axi_ctrl.sv:146  decl    -                        logic        reg_w_done;
+  m_ahb2axi_ctrl.sv:624  read    p_com_fsm_nxt            if ((reg_aw_done | w_axi_aw_hs) & (reg_w_done | w_axi_w_hs))
+  m_ahb2axi_ctrl.sv:650  read    p_com_fsm_nxt            if ((reg_aw_done | w_axi_aw_hs) & (reg_w_done | (w_axi_w_hs & w_axi_w_last)))
+  m_ahb2axi_ctrl.sv:698  read    p_com_axi_req            w_axi_w_valid  = reg_aw_done & ~reg_w_done;
+  m_ahb2axi_ctrl.sv:718  read    p_com_axi_req            w_axi_w_valid  = reg_aw_done & ~reg_w_done;
+  m_ahb2axi_ctrl.sv:788  assign  p_ff_ctrl                reg_w_done                 <= 1'b0;
+  m_ahb2axi_ctrl.sv:839  assign  p_ff_ctrl                reg_w_done     <= 1'b0;
+  m_ahb2axi_ctrl.sv:887  assign  p_ff_ctrl                reg_w_done      <= 1'b0;
+  m_ahb2axi_ctrl.sv:893  assign  p_ff_ctrl                reg_w_done     <= 1'b0;
+  m_ahb2axi_ctrl.sv:901  assign  p_ff_ctrl                reg_w_done <= 1'b1;
+  m_ahb2axi_ctrl.sv:909  assign  p_ff_ctrl                reg_w_done <= 1'b1;
+  m_ahb2axi_ctrl.sv:919  assign  p_ff_ctrl                reg_w_done  <= 1'b0;
+== w_axi_w_valid: assign 3, connect 1, decl 1, read 2
+  m_ahb2axi_ctrl.sv:226  decl    -                        logic        w_axi_w_valid;
+  m_ahb2axi_ctrl.sv:565  read    p_com_fifo_ctrl          w_wr_data_rd_en     = w_axi_w_valid & w_axi_w_ready;
+  m_ahb2axi_ctrl.sv:680  assign  p_com_axi_req            w_axi_w_valid  = 1'b0;
+  m_ahb2axi_ctrl.sv:698  assign  p_com_axi_req            w_axi_w_valid  = reg_aw_done & ~reg_w_done;
+  m_ahb2axi_ctrl.sv:718  assign  p_com_axi_req            w_axi_w_valid  = reg_aw_done & ~reg_w_done;
+  m_ahb2axi_ctrl.sv:749  read    assign                   assign w_w_hs = w_axi_w_valid & w_axi_w_ready;
+  m_ahb2axi_ctrl.sv:1061  connect p_ff_ctrl                .i_req_w_valid    (w_axi_w_valid),
+== w_axi_aw_valid: assign 3, connect 1, decl 1, read 1
+  m_ahb2axi_ctrl.sv:217  decl    -                        logic        w_axi_aw_valid;
+  m_ahb2axi_ctrl.sv:672  assign  p_com_axi_req            w_axi_aw_valid = 1'b0;
+  m_ahb2axi_ctrl.sv:697  assign  p_com_axi_req            w_axi_aw_valid = ~reg_aw_done;
+  m_ahb2axi_ctrl.sv:717  assign  p_com_axi_req            w_axi_aw_valid = ~reg_aw_done;
+  m_ahb2axi_ctrl.sv:748  read    assign                   assign w_aw_hs = w_axi_aw_valid & w_axi_aw_ready;
+  m_ahb2axi_ctrl.sv:1052  connect p_ff_ctrl                .i_req_aw_valid   (w_axi_aw_valid),
+== w_axi_w_last: assign 3, connect 1, decl 1, read 2
+  m_ahb2axi_ctrl.sv:230  decl    -                        logic        w_axi_w_last;
+  m_ahb2axi_ctrl.sv:650  read    p_com_fsm_nxt            if ((reg_aw_done | w_axi_aw_hs) & (reg_w_done | (w_axi_w_hs & w_axi_w_last)))
+  m_ahb2axi_ctrl.sv:683  assign  p_com_axi_req            w_axi_w_last   = 1'b0;
+  m_ahb2axi_ctrl.sv:699  assign  p_com_axi_req            w_axi_w_last   = 1'b1;
+  m_ahb2axi_ctrl.sv:726  assign  p_com_axi_req            w_axi_w_last   = (reg_burst_widx + 5'd1) ==
+  m_ahb2axi_ctrl.sv:908  read    p_ff_ctrl                if (w_axi_w_last)
+  m_ahb2axi_ctrl.sv:1065  connect p_ff_ctrl                .i_req_w_last     (w_axi_w_last),
+== reg_burst_widx: assign 8, decl 1, read 7
+  m_ahb2axi_ctrl.sv:132  decl    -                        logic [4:0]  reg_burst_widx;
+  m_ahb2axi_ctrl.sv:552  read    assign                   assign w_more_fallback_beats = (reg_burst_widx + 5'd1) < reg_burst_count;
+  m_ahb2axi_ctrl.sv:703  read    p_com_axi_req            w_axi_aw_addr  = reg_burst_addr[reg_burst_widx[3:0]];
+  m_ahb2axi_ctrl.sv:704  read    p_com_axi_req            w_axi_aw_size  = reg_burst_size[reg_burst_widx[3:0]];
+  m_ahb2axi_ctrl.sv:705  read    p_com_axi_req            w_axi_aw_cache = f_axi_cache(reg_burst_prot[reg_burst_widx[3:0]][5:2], 1'b1);
+  m_ahb2axi_ctrl.sv:706  read    p_com_axi_req            w_axi_aw_prot  = f_axi_prot(reg_burst_prot[reg_burst_widx[3:0]][1:0],
+  m_ahb2axi_ctrl.sv:707  read    p_com_axi_req            reg_burst_nonsec[reg_burst_widx[3:0]]);
+  m_ahb2axi_ctrl.sv:726  read    p_com_axi_req            w_axi_w_last   = (reg_burst_widx + 5'd1) ==
+  m_ahb2axi_ctrl.sv:776  assign  p_ff_ctrl                reg_burst_widx             <= '0;
+  m_ahb2axi_ctrl.sv:841  assign  p_ff_ctrl                reg_burst_widx     <= '0;
+  m_ahb2axi_ctrl.sv:851  assign  p_ff_ctrl                reg_burst_widx       <= '0;
+  m_ahb2axi_ctrl.sv:885  assign  p_ff_ctrl                reg_burst_widx  <= '0;
+  m_ahb2axi_ctrl.sv:891  assign  p_ff_ctrl                reg_burst_widx <= '0;
+  m_ahb2axi_ctrl.sv:907  assign  p_ff_ctrl                reg_burst_widx <= reg_burst_widx + 5'd1;
+  m_ahb2axi_ctrl.sv:924  assign  p_ff_ctrl                reg_burst_widx <= reg_burst_widx + 5'd1;
+  m_ahb2axi_ctrl.sv:944  assign  p_ff_ctrl                reg_burst_widx  <= reg_burst_start + w_burst_sub_len;
+== w_wr_data_rd_en: assign 1, connect 1, decl 1, read 1
+  m_ahb2axi_ctrl.sv:199  decl    -                        logic        w_wr_data_rd_en;
+  m_ahb2axi_ctrl.sv:565  assign  p_com_fifo_ctrl          w_wr_data_rd_en     = w_axi_w_valid & w_axi_w_ready;
+  m_ahb2axi_ctrl.sv:827  read    p_ff_ctrl                case ({w_wr_data_wr_en, w_wr_data_rd_en})
+  m_ahb2axi_ctrl.sv:1128  connect p_ff_ctrl                .i_rd_en        (w_wr_data_rd_en),
+== parameter branches in m_ahb2axi_top.sv: lines 92, 95
+RESULT: 66 references in 4 files
