@@ -4,9 +4,9 @@
 |---|---|
 | Document | `sim/docs/bug_report.md` |
 | IP | `m_ahb2axi_top`, repository baseline `b8a1ca338acdad9677c6bff2b55d5ea9d6985279` |
-| Version | 0.11 |
+| Version | 0.12 |
 | Date | 2026-12-18 |
-| Status | Six closed findings and one open finding awaiting engineering decision. |
+| Status | All seven findings are closed. No finding awaits engineering decision. |
 | Author | Codex (GPT-6), AI-generated analysis |
 | Revision 0.3 | Recorded the BUG-005 RTL fix, the Verilator regression evidence for BUG-002 through BUG-005, and the BUG-001 resolution with the new completion-edge handoff case 8. |
 | Revision 0.4 | Added fresh focused re-verification evidence for BUG-001 through BUG-005. |
@@ -17,6 +17,7 @@
 | Revision 0.9 | Closed BUG-006 with the RTL commit and paired evidence. Normalized the confirmation decisions for BUG-001 through BUG-005 at the project owner's request. |
 | Revision 0.10 | Recorded BUG-007 with AXI write-channel dependency reproductions for single and aggregate writes. |
 | Revision 0.11 | Closed BUG-007 with the RTL commit on `fix/bug-007` and paired fail-before and pass-after evidence. |
+| Revision 0.12 | Synchronized the report status and the BUG-005 and BUG-007 conclusions with their closed state. Recorded that the BUG-007 commit is on `main`. |
 | Companion documents | [Verification report](verification_report.md), [verification plan](00_plan/verification_plan.md) |
 
 The engineer records the disposition and resolution in the last four decision rows.
@@ -164,7 +165,7 @@ The engineer records the disposition and resolution in the last four decision ro
 | Confidence | FACT. Pin-level negative outcome, passing aligned control and captured internal signals agree with the RTL path. |
 | Severity | High. With ordinary HREADY feedback, the stall blocks AHB progress and prevents accepted writes from reaching the AXI endpoint. |
 | Proposed action | Fix RTL. Break the circular dependency between local rejection and request admission without accepting an unqualified address. Rerun the same negative test unchanged and require two ordered AXI singles and two-cycle ERROR on the rejected beat. Keep the aligned control and the explicit burst-end tests passing. |
-| Conclusion | Verilator reproduced a local-rejection deadlock with two accepted write beats still buffered. The change case is open for engineering disposition. |
+| Conclusion | Verilator reproduced a local-rejection deadlock with two accepted write beats still buffered. After the RTL fix, the two accepted writes drain as ordered AXI singles and the misaligned SEQ gets the two-cycle AHB ERROR, so HREADY no longer stalls. |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-17 |
@@ -218,11 +219,11 @@ The engineer records the disposition and resolution in the last four decision ro
 | Confidence | FACT. Both scenarios reproduced across four legal ID configurations. The VCD audit confirmed the circular-wait pins and that HREADY remained low. |
 | Severity | High. A compliant downstream endpoint can leave the AHB write data phase waiting indefinitely. |
 | Proposed action | Fix RTL after engineering disposition. Preserve independent channel accounting, data order, WLAST and B response ownership for single, fallback and aggregate writes. |
-| Conclusion | G5 coverage exclusion review must keep the independent AW/W progress hole open as a functional failure. |
+| Conclusion | WVALID waited for the AW handshake, so a Subordinate that holds AWREADY until WVALID deadlocked the AHB write data phase. After the RTL fix, AW and W progress independently and the paired runs confirm the deadlock is gone on all four ID configurations. The G5 independent AW/W progress hole is now covered by passing tests. |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-18 |
-| Resolution | The engineer approved `Fix RTL` with fully independent W progress on 2026-12-18. Fixed in commit `b3a1a4b45286c54bd9038165d396cb93f2b95bf2` on `fix/bug-007` (not pushed). In `rtl/m_ahb2axi_ctrl.sv` WR_SINGLE and WR_BURST, WVALID is `~reg_w_done & ~w_wr_data_empty`, so it no longer waits for the AW handshake. The block also stays active when `reg_w_done` is set, which keeps AWVALID stable after W drains the beat's data. No flop or FSM change. Spec §6.3 AXI4 channel contract now states independent AW/W progress. Pairs, seed 1, `cfg_rd1_wr1`: `bug007_before_001/t_bridge_stall_aw_dependency` FAIL -> `bug007_after_cfg_rd1_wr1/t_bridge_stall_aw_dependency` PASS; `bug007_before_001/t_bridge_aggregate_aw_dependency` FAIL -> `bug007_after_cfg_rd1_wr1/t_bridge_aggregate_aw_dependency` PASS; `bug007_before_001/t_bridge_stall` FAIL (`targeted_stall_activity`, `w_first=0`) -> `bug007_after_cfg_rd1_wr1/t_bridge_stall` PASS (`w_first=1`). These three plus `t_bridge_split` and `t_bridge_reject_prefix` pass on all four ID corners (20 runs). Verilator `-Wall` lint keeps the 30 baseline warnings with none added in all four corners. The similar-pattern sweep found no other instance. Not run: `tb_bridge_burst_end` and the full regression. |
+| Resolution | The engineer approved `Fix RTL` with fully independent W progress on 2026-12-18. Fixed in commit `b3a1a4b45286c54bd9038165d396cb93f2b95bf2`, merged into `main`. In `rtl/m_ahb2axi_ctrl.sv` WR_SINGLE and WR_BURST, WVALID is `~reg_w_done & ~w_wr_data_empty`, so it no longer waits for the AW handshake. The block also stays active when `reg_w_done` is set, which keeps AWVALID stable after W drains the beat's data. No flop or FSM change. Spec §6.3 AXI4 channel contract now states independent AW/W progress. Pairs, seed 1, `cfg_rd1_wr1`: `bug007_before_001/t_bridge_stall_aw_dependency` FAIL -> `bug007_after_cfg_rd1_wr1/t_bridge_stall_aw_dependency` PASS; `bug007_before_001/t_bridge_aggregate_aw_dependency` FAIL -> `bug007_after_cfg_rd1_wr1/t_bridge_aggregate_aw_dependency` PASS; `bug007_before_001/t_bridge_stall` FAIL (`targeted_stall_activity`, `w_first=0`) -> `bug007_after_cfg_rd1_wr1/t_bridge_stall` PASS (`w_first=1`). These three plus `t_bridge_split` and `t_bridge_reject_prefix` pass on all four ID corners (20 runs). Verilator `-Wall` lint keeps the 30 baseline warnings with none added in all four corners. The similar-pattern sweep found no other instance. Not run: `tb_bridge_burst_end` and the full regression. |
 | Status | Closed |
 
 ## 4. Focused re-verification, 2026-12-17
