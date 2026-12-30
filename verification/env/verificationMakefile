@@ -2,10 +2,10 @@ SHELL := /usr/bin/sh
 .DEFAULT_GOAL := all
 
 # Override these paths when the local tool installations differ.
-PYTHON ?= /c/Users/PC/AppData/Local/Programs/Python/Python312/python.exe
-CODEX_SKILLS ?= /c/Users/PC/.codex/skills
+PYTHON ?= python
+CODEX_SKILLS ?= tools/.codex/skills
 OSS_ROOT ?= /c/Tools/oss-cad-suite
-MSYS_CXX_BIN ?= /c/Users/PC/Tools/msys64/ucrt64/bin
+MSYS_CXX_BIN ?= tools/msys64/ucrt64/bin
 
 SKILL_SCRIPTS := $(CODEX_SKILLS)/vlsit-rtl-generator/scripts
 WAVEDROM_SCRIPT := $(CODEX_SKILLS)/vlsit-wavedrom-waveform/scripts/vlsit_wavedrom_waveform.py
@@ -16,7 +16,7 @@ YOSYS := $(OSS_BIN)/yosys.exe
 VERILATOR_ROOT := $(OSS_ROOT)/share/verilator
 
 export VERILATOR_ROOT
-export YOSYSHQ_ROOT := C:/Tools/oss-cad-suite
+export YOSYSHQ_ROOT := tools/oss-cad-suite
 export PATH := $(MSYS_CXX_BIN):$(OSS_BIN):$(OSS_ROOT)/lib:$(PATH)
 # The installed Verilator runtime and this MinGW compiler require a consistent ABI.
 export CXXFLAGS += -std=gnu++17 -D_GLIBCXX_USE_CXX11_ABI=0

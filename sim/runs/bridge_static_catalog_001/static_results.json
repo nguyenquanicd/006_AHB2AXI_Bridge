@@ -4,12 +4,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd1_wr1.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd1_wr1.ys"
     ],
     "log": "cfg_rd1_wr1.log"
   },
@@ -18,12 +18,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd1_wr2.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd1_wr2.ys"
     ],
     "log": "cfg_rd1_wr2.log"
   },
@@ -32,12 +32,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd1_wr3.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd1_wr3.ys"
     ],
     "log": "cfg_rd1_wr3.log"
   },
@@ -46,12 +46,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd1_wr4.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd1_wr4.ys"
     ],
     "log": "cfg_rd1_wr4.log"
   },
@@ -60,12 +60,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd1_wr5.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd1_wr5.ys"
     ],
     "log": "cfg_rd1_wr5.log"
   },
@@ -74,12 +74,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd1_wr6.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd1_wr6.ys"
     ],
     "log": "cfg_rd1_wr6.log"
   },
@@ -88,12 +88,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd1_wr7.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd1_wr7.ys"
     ],
     "log": "cfg_rd1_wr7.log"
   },
@@ -102,12 +102,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd1_wr8.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd1_wr8.ys"
     ],
     "log": "cfg_rd1_wr8.log"
   },
@@ -116,12 +116,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd2_wr1.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd2_wr1.ys"
     ],
     "log": "cfg_rd2_wr1.log"
   },
@@ -130,12 +130,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd2_wr2.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd2_wr2.ys"
     ],
     "log": "cfg_rd2_wr2.log"
   },
@@ -144,12 +144,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd2_wr3.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd2_wr3.ys"
     ],
     "log": "cfg_rd2_wr3.log"
   },
@@ -158,12 +158,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd2_wr4.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd2_wr4.ys"
     ],
     "log": "cfg_rd2_wr4.log"
   },
@@ -172,12 +172,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd2_wr5.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd2_wr5.ys"
     ],
     "log": "cfg_rd2_wr5.log"
   },
@@ -186,12 +186,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd2_wr6.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd2_wr6.ys"
     ],
     "log": "cfg_rd2_wr6.log"
   },
@@ -200,12 +200,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd2_wr7.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd2_wr7.ys"
     ],
     "log": "cfg_rd2_wr7.log"
   },
@@ -214,12 +214,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd2_wr8.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd2_wr8.ys"
     ],
     "log": "cfg_rd2_wr8.log"
   },
@@ -228,12 +228,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd3_wr1.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd3_wr1.ys"
     ],
     "log": "cfg_rd3_wr1.log"
   },
@@ -242,12 +242,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd3_wr2.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd3_wr2.ys"
     ],
     "log": "cfg_rd3_wr2.log"
   },
@@ -256,12 +256,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd3_wr3.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd3_wr3.ys"
     ],
     "log": "cfg_rd3_wr3.log"
   },
@@ -270,12 +270,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd3_wr4.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd3_wr4.ys"
     ],
     "log": "cfg_rd3_wr4.log"
   },
@@ -284,12 +284,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd3_wr5.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd3_wr5.ys"
     ],
     "log": "cfg_rd3_wr5.log"
   },
@@ -298,12 +298,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd3_wr6.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd3_wr6.ys"
     ],
     "log": "cfg_rd3_wr6.log"
   },
@@ -312,12 +312,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd3_wr7.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd3_wr7.ys"
     ],
     "log": "cfg_rd3_wr7.log"
   },
@@ -326,12 +326,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd3_wr8.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd3_wr8.ys"
     ],
     "log": "cfg_rd3_wr8.log"
   },
@@ -340,12 +340,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd4_wr1.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd4_wr1.ys"
     ],
     "log": "cfg_rd4_wr1.log"
   },
@@ -354,12 +354,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd4_wr2.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd4_wr2.ys"
     ],
     "log": "cfg_rd4_wr2.log"
   },
@@ -368,12 +368,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd4_wr3.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd4_wr3.ys"
     ],
     "log": "cfg_rd4_wr3.log"
   },
@@ -382,12 +382,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd4_wr4.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd4_wr4.ys"
     ],
     "log": "cfg_rd4_wr4.log"
   },
@@ -396,12 +396,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd4_wr5.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd4_wr5.ys"
     ],
     "log": "cfg_rd4_wr5.log"
   },
@@ -410,12 +410,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd4_wr6.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd4_wr6.ys"
     ],
     "log": "cfg_rd4_wr6.log"
   },
@@ -424,12 +424,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd4_wr7.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd4_wr7.ys"
     ],
     "log": "cfg_rd4_wr7.log"
   },
@@ -438,12 +438,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd4_wr8.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd4_wr8.ys"
     ],
     "log": "cfg_rd4_wr8.log"
   },
@@ -452,12 +452,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd5_wr1.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd5_wr1.ys"
     ],
     "log": "cfg_rd5_wr1.log"
   },
@@ -466,12 +466,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd5_wr2.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd5_wr2.ys"
     ],
     "log": "cfg_rd5_wr2.log"
   },
@@ -480,12 +480,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd5_wr3.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd5_wr3.ys"
     ],
     "log": "cfg_rd5_wr3.log"
   },
@@ -494,12 +494,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd5_wr4.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd5_wr4.ys"
     ],
     "log": "cfg_rd5_wr4.log"
   },
@@ -508,12 +508,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd5_wr5.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd5_wr5.ys"
     ],
     "log": "cfg_rd5_wr5.log"
   },
@@ -522,12 +522,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd5_wr6.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd5_wr6.ys"
     ],
     "log": "cfg_rd5_wr6.log"
   },
@@ -536,12 +536,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd5_wr7.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd5_wr7.ys"
     ],
     "log": "cfg_rd5_wr7.log"
   },
@@ -550,12 +550,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd5_wr8.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd5_wr8.ys"
     ],
     "log": "cfg_rd5_wr8.log"
   },
@@ -564,12 +564,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd6_wr1.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd6_wr1.ys"
     ],
     "log": "cfg_rd6_wr1.log"
   },
@@ -578,12 +578,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd6_wr2.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd6_wr2.ys"
     ],
     "log": "cfg_rd6_wr2.log"
   },
@@ -592,12 +592,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd6_wr3.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd6_wr3.ys"
     ],
     "log": "cfg_rd6_wr3.log"
   },
@@ -606,12 +606,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd6_wr4.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd6_wr4.ys"
     ],
     "log": "cfg_rd6_wr4.log"
   },
@@ -620,12 +620,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd6_wr5.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd6_wr5.ys"
     ],
     "log": "cfg_rd6_wr5.log"
   },
@@ -634,12 +634,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd6_wr6.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd6_wr6.ys"
     ],
     "log": "cfg_rd6_wr6.log"
   },
@@ -648,12 +648,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd6_wr7.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd6_wr7.ys"
     ],
     "log": "cfg_rd6_wr7.log"
   },
@@ -662,12 +662,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd6_wr8.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd6_wr8.ys"
     ],
     "log": "cfg_rd6_wr8.log"
   },
@@ -676,12 +676,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd7_wr1.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd7_wr1.ys"
     ],
     "log": "cfg_rd7_wr1.log"
   },
@@ -690,12 +690,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd7_wr2.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd7_wr2.ys"
     ],
     "log": "cfg_rd7_wr2.log"
   },
@@ -704,12 +704,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd7_wr3.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd7_wr3.ys"
     ],
     "log": "cfg_rd7_wr3.log"
   },
@@ -718,12 +718,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd7_wr4.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd7_wr4.ys"
     ],
     "log": "cfg_rd7_wr4.log"
   },
@@ -732,12 +732,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd7_wr5.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd7_wr5.ys"
     ],
     "log": "cfg_rd7_wr5.log"
   },
@@ -746,12 +746,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd7_wr6.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd7_wr6.ys"
     ],
     "log": "cfg_rd7_wr6.log"
   },
@@ -760,12 +760,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd7_wr7.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd7_wr7.ys"
     ],
     "log": "cfg_rd7_wr7.log"
   },
@@ -774,12 +774,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd7_wr8.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd7_wr8.ys"
     ],
     "log": "cfg_rd7_wr8.log"
   },
@@ -788,12 +788,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd8_wr1.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd8_wr1.ys"
     ],
     "log": "cfg_rd8_wr1.log"
   },
@@ -802,12 +802,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd8_wr2.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd8_wr2.ys"
     ],
     "log": "cfg_rd8_wr2.log"
   },
@@ -816,12 +816,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd8_wr3.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd8_wr3.ys"
     ],
     "log": "cfg_rd8_wr3.log"
   },
@@ -830,12 +830,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd8_wr4.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd8_wr4.ys"
     ],
     "log": "cfg_rd8_wr4.log"
   },
@@ -844,12 +844,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd8_wr5.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd8_wr5.ys"
     ],
     "log": "cfg_rd8_wr5.log"
   },
@@ -858,12 +858,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd8_wr6.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd8_wr6.ys"
     ],
     "log": "cfg_rd8_wr6.log"
   },
@@ -872,12 +872,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd8_wr7.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd8_wr7.ys"
     ],
     "log": "cfg_rd8_wr7.log"
   },
@@ -886,12 +886,12 @@
     "exit": 0,
     "met": true,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd8_wr8.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd8_wr8.ys"
     ],
     "log": "cfg_rd8_wr8.log"
   },
@@ -900,12 +900,12 @@
     "exit": 0,
     "met": false,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd0_wr1.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd0_wr1.ys"
     ],
     "log": "cfg_rd0_wr1.log"
   },
@@ -914,12 +914,12 @@
     "exit": 0,
     "met": false,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd1_wr0.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd1_wr0.ys"
     ],
     "log": "cfg_rd1_wr0.log"
   },
@@ -928,12 +928,12 @@
     "exit": 0,
     "met": false,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd9_wr1.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd9_wr1.ys"
     ],
     "log": "cfg_rd9_wr1.log"
   },
@@ -942,12 +942,12 @@
     "exit": 0,
     "met": false,
     "argv": [
-      "C:\\Tools\\oss-cad-suite\\bin\\yosys.exe",
+      "tools/oss-cad-suite/bin/yosys.exe",
       "-Q",
       "-m",
       "slang",
       "-s",
-      "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\sim\\runs\\bridge_static_catalog_001\\cfg_rd1_wr9.ys"
+      "sim/runs/bridge_static_catalog_001/cfg_rd1_wr9.ys"
     ],
     "log": "cfg_rd1_wr9.log"
   }

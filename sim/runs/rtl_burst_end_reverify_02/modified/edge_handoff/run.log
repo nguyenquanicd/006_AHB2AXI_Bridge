@@ -39,7 +39,7 @@ TB_RESULT: PASS all_data_seen
 TB_RESULT: PASS all_b_seen
 TB_RESULT: PASS edge_handoff_one_axi_single
 TB_CASE_COMPLETE 8
-- C:\HQuan\102_MyGithub\VLSIT_OPEN_IP_CORE\006_AHB2AXI_Bridge\sim\tests\tb_bridge_burst_end.sv:255: Verilog $finish
+- sim/tests/tb_bridge_burst_end.sv:255: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01
 - Verilator: $finish at 320ns; walltime 0.002 s; speed 159.026 us/s
 - Verilator: cpu 0.000 s on 1 threads; allocated 6 MB

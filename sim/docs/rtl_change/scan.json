@@ -1,7 +1,7 @@
 {
   "root": [
-    "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\006_AHB2AXI_Bridge\\rtl",
-    "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\002_SyncFIFO\\rtl"
+    "rtl",
+    "../002_SyncFIFO/rtl"
   ],
   "top": "m_ahb2axi_top",
   "top_candidates": [
